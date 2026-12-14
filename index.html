@@ -3,7 +3,7 @@
 <meta name="description" content="在三层竞技场里骑行、跃过光墙、与 AI 队友协同封锁。打开即玩，也可以观战或回看精彩瞬间。">
 <link rel="icon" type="image/svg+xml" href="./rift.svg">
 <link rel="canonical" href="https://rt64m.github.io/RIFT/">
-<link rel="preload" as="script" href="./game.js?v=62bd0a6e64af2f">
+<link rel="preload" as="script" href="./game.js?v=a4a1fe67240118">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RIFT · 光墙生存">
 <meta property="og:description" content="在三层竞技场里骑行、跃过光墙、与 AI 队友协同封锁。打开即玩，也可以观战或回看精彩瞬间。">
@@ -761,6 +761,1048 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
     padding: 0 0.7em;
   }
 }
+/* Maps share the same controls on the file and web builds. */
+:root {
+  --t: env(safe-area-inset-top, 0px);
+  --r: env(safe-area-inset-right, 0px);
+  --b: env(safe-area-inset-bottom, 0px);
+  --l: env(safe-area-inset-left, 0px);
+}
+body {
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+#hud,
+#garage {
+  -webkit-touch-callout: none;
+}
+#liveMap {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+#liveMap:disabled {
+  cursor: default;
+}
+#liveMap span,
+#scope {
+  position: absolute;
+  right: 9%;
+  width: 82%;
+  background: #061523e8;
+  color: #c5f8ff;
+  border: 1px solid #6ac2db80;
+  padding: 0.46em 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-align: center;
+}
+#liveMap span {
+  top: 94%;
+}
+#scope {
+  top: calc(94% + 2.25rem);
+}
+#scope[aria-pressed='true'],
+#board:has(#boardDrive:not([hidden])) #exitBoard {
+  background: #84ffe1;
+  color: #061920;
+  border-color: #84ffe1;
+}
+#scope:after {
+  content: '  [X]';
+}
+#liveMap span:after {
+  content: '  [Z]';
+}
+#exitBoard:after,
+#exitCinema:after {
+  content: '  ESC';
+  opacity: 0.65;
+  font-size: 0.82em;
+}
+#boardOrder:after {
+  content: '  [Q]';
+}
+#mapbox #tier {
+  bottom: 104%;
+  right: 34%;
+  pointer-events: none;
+}
+#angle,
+#hud.piloting :is(#touch, #hint, #elite, #ticker) {
+  display: none;
+}
+#pilot,
+#boardDrive {
+  color: #8effe3;
+  background: #051c25ec;
+  border-left: 3px solid #7dffe3;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+#pilot {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.7em 1em;
+  font-size: 0.92em;
+}
+#boardDrive {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3em;
+  padding-left: 0.72em;
+  min-height: 2.6em;
+}
+#board #boardOrder {
+  color: #ffe999;
+  background: #241e14;
+  border-color: #f6cb7166;
+}
+#board #boardOrder:disabled {
+  opacity: 0.55;
+}
+#board aside {
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  min-width: 0;
+}
+#boardDrive {
+  grid-row: 1;
+}
+#teams {
+  grid-row: 2;
+}
+#board .cols {
+  grid-row: 3;
+}
+#roster {
+  grid-row: 4;
+}
+#boardHint {
+  grid-row: 5;
+}
+#roster,
+.sheet,
+#moments,
+#cinema {
+  overscroll-behavior: contain;
+}
+#board #timeline {
+  height: 30px;
+  margin: 0;
+}
+#board button.rider {
+  min-width: 0;
+}
+#board .rider > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#board .rider {
+  grid-template-columns: 2em minmax(0, 1.12fr) minmax(0, 1.2fr) minmax(0, 1fr);
+}
+@supports (height: 100dvh) {
+  #world,
+  section,
+  .screen {
+    height: 100dvh;
+  }
+}
+@media (any-pointer: coarse), (max-width: 760px), (max-width: 980px) and (max-height: 560px) {
+  :root {
+    --s: clamp(12px, min(3.55vw, 2.4vh), 16px);
+    --pad: max(var(--l), 4.4vw);
+    --edge: clamp(10px, 2.8vmin, 22px);
+    --low: calc(var(--b) + var(--edge));
+    --left: calc(var(--l) + var(--edge));
+    --right: calc(var(--r) + var(--edge));
+    --top: calc(var(--t) + var(--edge));
+    --key: clamp(48px, min(15vw, 14vh), 80px);
+    --gap: clamp(7px, 2vmin, 14px);
+  }
+  .icon,
+  #angle {
+    width: 38px;
+    height: 38px;
+  }
+  .icon svg,
+  #angle svg {
+    width: 18px;
+    height: 18px;
+  }
+  #tools {
+    top: var(--top);
+    right: var(--right);
+    gap: 5px;
+  }
+  #tools :is(#grade, #copyLink) {
+    font-size: 11px;
+    padding: 0 10px;
+    letter-spacing: 0;
+  }
+  .brand {
+    top: calc(var(--top) + 10px);
+    left: var(--pad);
+    font-size: 11px;
+    gap: 6px;
+    letter-spacing: 0.12em;
+  }
+  .brand .mark {
+    width: 28px;
+  }
+  #bottom {
+    left: var(--pad);
+    right: max(var(--r), 4.4vw);
+    bottom: var(--low);
+  }
+  #guide > span,
+  #help kbd,
+  #paints small,
+  .primary small,
+  .secondary small,
+  #hint {
+    display: none;
+  }
+  #guide,
+  #paints {
+    font-size: 12px;
+  }
+  #help {
+    min-height: 38px;
+    padding: 0 6px;
+  }
+  #paints {
+    gap: 10px;
+  }
+  #paints .swatch {
+    width: 24px;
+    height: 16px;
+    position: relative;
+  }
+  .swatch:before {
+    content: '';
+    position: absolute;
+    inset: -11px -4px;
+  }
+  #deck * {
+    touch-action: pan-y;
+  }
+  #choice {
+    gap: 0;
+    margin: 0;
+    height: clamp(40px, 6.2vh, 56px);
+  }
+  #choice button,
+  #choice #observe {
+    font-size: 1.04em;
+    gap: 0.42em;
+  }
+  #formats {
+    margin-top: 9px;
+    gap: 7px;
+  }
+  #formats button {
+    font-size: 0.97em;
+    min-height: 39px;
+  }
+  #routes {
+    margin-top: 12px;
+  }
+  #routes + #info {
+    font-size: 0.87em;
+    margin: 6px 0 12px;
+    gap: 0.68em;
+  }
+  #track {
+    font-size: 0.92em;
+  }
+  .primary {
+    height: clamp(46px, 6.7vh, 65px);
+    padding: 0 1.65em;
+  }
+  #spotlight {
+    min-height: 41px;
+    margin-top: 8px;
+    font-size: 0.94em;
+    gap: 0.55rem;
+    padding: 0.7em 0.86em;
+  }
+  #spectate {
+    margin-top: 0;
+    gap: 5px;
+  }
+  #spectate button {
+    min-height: 38px;
+    font-size: 0.84em;
+  }
+  #spectate #featured {
+    border: 0;
+    padding: 0;
+  }
+  #layer {
+    padding: var(--top) var(--right) var(--low) var(--left);
+  }
+  .sheet {
+    width: min(100%, 480px);
+    max-height: 100%;
+    font-size: 14px;
+    scrollbar-width: thin;
+  }
+  #copy {
+    font-size: 1em;
+    line-height: 1.65;
+    margin-bottom: 1em;
+  }
+  .row {
+    padding: 0.52em 0;
+  }
+  .row button {
+    padding: 7px 0;
+  }
+  h2 {
+    font-size: 2.2em;
+    margin: 0.32em 0;
+  }
+  #layer .secondary {
+    min-height: 42px;
+  }
+  #hud {
+    --map: clamp(90px, min(29vw, 29vh), 165px);
+  }
+  #hold,
+  #angle {
+    pointer-events: auto;
+    top: var(--top);
+    right: var(--right);
+    position: absolute;
+  }
+  #angle {
+    right: calc(var(--right) + 44px);
+    display: grid;
+    place-items: center;
+    background: #070e1db5;
+    border: 1px solid #ffffff3d;
+    border-radius: 50%;
+  }
+  #angle svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+  #pos,
+  #timer {
+    top: var(--top);
+  }
+  #pos {
+    left: var(--left);
+  }
+  #pos b {
+    font-size: clamp(28px, 5vh, 47px);
+  }
+  #pos i {
+    font-size: 1.05rem;
+  }
+  #timer strong {
+    font-size: 1.32rem;
+  }
+  #hud small {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  #mapbox {
+    right: var(--right);
+    top: calc(var(--top) + 38px);
+    width: var(--map);
+  }
+  #mapbox #tier {
+    font-size: 10px;
+    bottom: auto;
+    top: calc(94% + 27px);
+    right: 0;
+    width: 100%;
+    text-align: center;
+  }
+  #scope:after,
+  #liveMap span:after,
+  #exitBoard:after,
+  #boardOrder:after,
+  #exitCinema:after {
+    content: none;
+  }
+  #liveMap span,
+  #scope {
+    width: 100%;
+    right: 0;
+    letter-spacing: 0.05em;
+    font-size: 12px;
+  }
+  #scope {
+    top: calc(94% + 46px);
+    height: 36px;
+  }
+  #liveMap span {
+    padding: 5px 0;
+  }
+  #status {
+    left: var(--left);
+    top: calc(var(--top) + clamp(54px, 8vh, 72px));
+    font-size: 11px;
+    letter-spacing: 0;
+    max-width: 62%;
+  }
+  #status span {
+    margin-right: 0.72em;
+  }
+  #order {
+    top: calc(var(--top) + clamp(75px, 8vh + 22px, 94px));
+    left: var(--left);
+    font:
+      700 12px Arial,
+      sans-serif;
+    min-height: 37px;
+    letter-spacing: 0;
+    max-width: 62%;
+  }
+  #hud #ticker {
+    top: calc(var(--top) + clamp(118px, 8vh + 65px, 137px));
+    left: var(--left);
+    max-height: 4.7em;
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 1.55;
+    max-width: 48%;
+  }
+  #elite {
+    top: calc(var(--top) + 45px);
+    font-size: 10px;
+  }
+  #pilot {
+    top: calc(var(--top) + 53px);
+    font-size: 12px;
+  }
+  #note,
+  #sign:not([hidden]) ~ #note {
+    font-size: 13px;
+    width: 62%;
+    top: 32%;
+    letter-spacing: 0.03em;
+  }
+  #sign {
+    font-size: 11px;
+    top: 26%;
+    max-width: 90vw;
+  }
+  #sign b {
+    padding: 0.6em;
+  }
+  #count {
+    font-size: 4rem;
+    top: 42%;
+    white-space: nowrap;
+  }
+  #touch {
+    display: flex;
+    left: var(--left);
+    right: var(--right);
+    bottom: var(--low);
+    align-items: flex-end;
+  }
+  #touch > div {
+    display: grid;
+    grid-template-columns: repeat(2, var(--key));
+    gap: var(--gap);
+  }
+  #touch button {
+    margin: 0;
+    width: var(--key);
+    height: var(--key);
+    font-size: clamp(13px, 3.5vmin, 18px);
+    border: 1px solid #e4faff80;
+    background: #071528cc;
+    box-shadow:
+      inset 0 0 12px #bdefff17,
+      0 3px 14px #0003;
+  }
+  #touch > div:first-child button {
+    font-size: calc(var(--key) * 0.35);
+    color: #e2fcff;
+    border-radius: 29%;
+  }
+  #touch [data-key='KeyW'] {
+    background: #d94016cf;
+    border-color: #ffb598;
+  }
+  #touch [data-key='ShiftLeft'] {
+    color: #91ffed;
+    border-color: #6bfce3aa;
+  }
+  #touch button.down {
+    background: #ff5424;
+    color: white;
+    border-color: white;
+    transform: scale(0.94);
+  }
+  #dash {
+    bottom: var(--low);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: clamp(120px, 20vw, 200px);
+    text-align: center;
+  }
+  #speed {
+    font-size: clamp(29px, 7.5vh, 46px);
+  }
+  #dash #meter {
+    height: 7px;
+    margin: 4px 0;
+  }
+  #dash #burn {
+    letter-spacing: 0;
+  }
+  #recovery,
+  #recovery.onRail {
+    left: 50%;
+    top: auto;
+    bottom: calc(var(--low) + 92px);
+    transform: translateX(-50%);
+    font-size: 11px;
+    text-align: center;
+    padding: 5px;
+    min-width: 0;
+  }
+  #hud.observing #dash {
+    bottom: var(--low);
+    right: var(--right);
+    left: auto;
+    transform: none;
+    text-align: right;
+  }
+  #hud.observing #watching {
+    bottom: calc(var(--low) + 46px);
+    left: var(--left);
+    max-width: 63%;
+    font-size: 12px;
+    min-height: 35px;
+  }
+  #broadcastBar {
+    bottom: var(--low);
+    left: var(--left);
+    max-width: calc(100% - var(--left) - var(--right) - clamp(128px, 22vw, 215px));
+    gap: 4px;
+  }
+  #broadcastBar button {
+    font-size: 12px;
+    padding: 0 8px;
+    min-height: 38px;
+  }
+}
+@media (max-aspect-ratio: 7/6) and (max-width: 760px),
+  (max-aspect-ratio: 7/6) and (any-pointer: coarse) {
+  #deck {
+    width: auto;
+    right: var(--pad);
+    top: calc(var(--top) + 52px);
+    bottom: calc(var(--low) + 47px);
+  }
+  #deck > * {
+    flex-shrink: 0;
+  }
+  #word {
+    width: min(44vw, 240px);
+  }
+  #garage {
+    top: 18%;
+    bottom: 40%;
+  }
+  #elite {
+    display: none;
+  }
+  #hud #ticker {
+    max-height: 3.1em;
+  }
+  #pilot {
+    top: calc(var(--top) + 90px);
+    left: var(--left);
+    transform: none;
+    letter-spacing: 0;
+    padding: 8px;
+    white-space: normal;
+    max-width: 62%;
+  }
+  #hud.piloting #order {
+    top: calc(var(--top) + 141px);
+  }
+  #dash,
+  #hud.piloting #dash {
+    bottom: calc(var(--low) + var(--key) + var(--gap));
+    left: var(--left);
+    transform: none;
+    width: calc(var(--key) * 2 + var(--gap));
+    text-align: left;
+  }
+  #speed {
+    font-size: 32px;
+  }
+  #hud.observing #dash {
+    bottom: calc(var(--low) + 92px);
+    width: 116px;
+  }
+  #hud.observing #watching {
+    bottom: calc(var(--low) + 92px);
+    max-width: 55%;
+  }
+  #broadcastBar {
+    max-width: none;
+    right: var(--right);
+  }
+  #broadcastBar button {
+    flex: 1 0 26%;
+  }
+  #recovery,
+  #recovery.onRail {
+    bottom: calc(var(--low) + var(--key) * 2 + 22px);
+  }
+  #hud.observing #recovery {
+    bottom: calc(var(--low) + 185px);
+  }
+  #sign {
+    top: calc(var(--top) + var(--map) + 136px);
+  }
+  #note,
+  #sign:not([hidden]) ~ #note {
+    top: calc(var(--top) + var(--map) + 170px);
+    width: 86%;
+  }
+}
+@media (max-width: 410px) {
+  .brand {
+    display: none;
+  }
+  #paints span {
+    display: none;
+  }
+  #spotlight small {
+    display: none;
+  }
+  #tools :is(#grade, #copyLink) {
+    padding: 0 8px;
+  }
+}
+@media (max-aspect-ratio: 7/6) and (max-height: 690px) {
+  #deck {
+    bottom: calc(var(--low) + 38px);
+  }
+  #choice,
+  #formats button,
+  #spotlight {
+    min-height: 36px;
+    height: 36px;
+  }
+  #formats,
+  #spotlight {
+    margin-top: 5px;
+  }
+  #routes {
+    margin-top: 5px;
+  }
+  #routes + #info {
+    margin: 3px 0 6px;
+  }
+  #word {
+    width: 35vw;
+  }
+  #hud #ticker {
+    display: none;
+  }
+  #sign {
+    top: calc(var(--top) + var(--map) + 130px);
+  }
+  #note,
+  #sign:not([hidden]) ~ #note {
+    top: calc(var(--top) + var(--map) + 154px);
+  }
+  #count {
+    top: 50%;
+  }
+}
+@media (min-aspect-ratio: 7/6) and (max-height: 560px) and (max-width: 980px),
+  (min-aspect-ratio: 7/6) and (any-pointer: coarse) {
+  #deck {
+    top: var(--top);
+    bottom: calc(var(--low) + 41px);
+    transform: none;
+    width: clamp(250px, 38vw, 460px);
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    touch-action: pan-y;
+    max-height: none;
+  }
+  #deck > * {
+    flex-shrink: 0;
+  }
+  #word {
+    width: min(56%, 36vh);
+    margin-bottom: 1.6vh;
+  }
+  #sub,
+  .brand {
+    display: none;
+  }
+  #choice {
+    height: clamp(35px, 10.5vh, 52px);
+  }
+  #formats {
+    margin-top: 1.6vh;
+  }
+  #formats button {
+    min-height: clamp(34px, 9.7vh, 46px);
+    padding: 0;
+  }
+  #routes {
+    margin-top: 1.7vh;
+  }
+  #routes + #info {
+    margin: 0.8vh 0 1.8vh;
+  }
+  #spectate button {
+    font-size: max(11px, 0.8rem);
+    min-height: 36px;
+  }
+  #spotlight {
+    min-height: 36px;
+    padding: 0 8px;
+    margin-top: 1.6vh;
+  }
+  #spotlight small {
+    display: none;
+  }
+  #start {
+    height: clamp(40px, 11vh, 63px);
+  }
+  #layer .sheet {
+    width: min(100%, 520px);
+  }
+  #layer:is([data-screen='pause'], [data-screen='result']) .sheet {
+    display: grid;
+    grid-template-columns: 1.22fr 1fr;
+    grid-template-rows: repeat(6, auto);
+    grid-auto-flow: column;
+    gap: 0 24px;
+    width: min(100%, 780px);
+  }
+  #layer:is([data-screen='pause'], [data-screen='result']) :is(#tag, #title, #copy) {
+    grid-column: 1;
+  }
+  #layer:is([data-screen='pause'], [data-screen='result']) .sheet > button {
+    grid-column: 2;
+    align-self: start;
+    margin: 0 0 6px;
+    min-height: 40px;
+    padding: 9px 16px;
+  }
+  #layer:is([data-screen='pause'], [data-screen='result']) #copy {
+    grid-row: 3 / span 4;
+    font-size: 12px;
+    margin: 0;
+  }
+  #layer .row {
+    padding: 0.25em 0;
+  }
+  #layer .row button {
+    padding: 5px 0;
+  }
+  #elite {
+    display: none;
+  }
+  #hud {
+    --map: clamp(77px, 24vh, 140px);
+  }
+  #mapbox {
+    right: calc(var(--right) + 43px);
+    top: var(--top);
+  }
+  #angle {
+    top: calc(var(--top) + 44px);
+    right: var(--right);
+  }
+  #scope {
+    height: 33px;
+  }
+  #hud #ticker {
+    font-size: 10px;
+    max-width: 25%;
+    max-height: 3.1em;
+  }
+  #sign {
+    top: calc(var(--top) + 65px);
+    font-size: 10px;
+  }
+  #note,
+  #sign:not([hidden]) ~ #note {
+    top: calc(var(--top) + 100px);
+    width: 44%;
+    font-size: 12px;
+  }
+  #order {
+    max-width: 30%;
+  }
+  #hud.observing #watching {
+    bottom: calc(var(--low) + 47px);
+  }
+  #broadcastBar button {
+    font-size: 11px;
+    padding: 0 6px;
+  }
+  #hud.observing #recovery {
+    bottom: calc(var(--low) + 48px);
+  }
+  #broadcastBar:has(#jumpClip:not([hidden])) {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+  }
+  #hud.observing:has(#jumpClip:not([hidden])) #watching {
+    bottom: calc(var(--low) + 88px);
+  }
+}
+@media (min-aspect-ratio: 7/6) and (max-height: 355px) {
+  #layer[data-screen='pause'] #tag {
+    display: none;
+  }
+  #layer[data-screen='pause'] #title {
+    font-size: 1.7em;
+    margin: 0;
+  }
+  #layer[data-screen='pause'] .sheet #copy {
+    grid-row: 2 / span 5;
+    line-height: 1.4;
+  }
+  #layer[data-screen='pause'] article {
+    margin: 0.4em 0;
+  }
+  #word {
+    width: 104px;
+  }
+  #routes {
+    display: none;
+  }
+  #routes + #info {
+    margin: 6px 0;
+  }
+  #hud #ticker {
+    display: none;
+  }
+}
+@media (any-pointer: coarse), (max-width: 980px), (max-height: 550px) {
+  #board {
+    padding: max(9px, var(--t)) max(12px, var(--r)) max(8px, var(--b)) max(12px, var(--l));
+    font-size: clamp(12px, 1.67vmin, 16px);
+    gap: 0.5em;
+  }
+  #board header {
+    gap: 0.5em;
+    padding-bottom: 0.5em;
+  }
+  #board header button {
+    min-height: 36px;
+    padding: 0 0.72em;
+  }
+  #board aside {
+    gap: 0.25em;
+  }
+  #board #teams {
+    gap: 0.25em;
+  }
+  #board #teams button {
+    font-size: 1em;
+    padding: 0.35em;
+    min-height: 32px;
+  }
+  #teams i {
+    margin-right: 0.25em;
+  }
+  #board .rider {
+    min-height: 35px;
+    font-size: 1em;
+  }
+  #board .cols {
+    padding-block: 3px;
+    margin: 0;
+  }
+  #boardHint {
+    line-height: 1.3;
+  }
+  #board footer {
+    padding-top: 0.45em;
+    gap: 0.45em;
+  }
+  #boardMode {
+    display: none;
+  }
+  #legend {
+    gap: 0.7em;
+  }
+  #board #boardOrder {
+    min-height: 34px;
+    padding: 0.3em 0.55em;
+  }
+  #boardDrive {
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+  #cinema {
+    width: 100%;
+    margin: auto;
+    border: 0;
+    padding: max(10px, var(--t)) max(12px, var(--r)) max(10px, var(--b)) max(12px, var(--l));
+    overflow: auto;
+  }
+  .filmTop {
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  .filmTop strong {
+    font-size: 1.22rem;
+  }
+  #matchNo {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  #watchFull,
+  #exitCinema,
+  .filmControls button {
+    font-size: 12px;
+    min-height: 36px;
+    padding: 0 8px;
+  }
+  #clipInfo,
+  #moments span {
+    font-size: 12px;
+  }
+  .filmControls {
+    margin-top: 7px;
+    gap: 5px;
+  }
+  #moments {
+    margin-top: 9px;
+  }
+  #moments button {
+    min-width: 190px;
+  }
+}
+@media (max-width: 560px) {
+  #board .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.16fr) minmax(0, 1fr);
+    gap: 4px;
+  }
+  #boardTitle {
+    font-size: 1.18em;
+  }
+  #board .rider,
+  #board .cols {
+    column-gap: 0.25em;
+    padding-inline: 0.18em;
+  }
+  #board footer {
+    justify-content: center;
+  }
+  .filmTop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 3px;
+  }
+  #filmTitle {
+    font-size: clamp(12px, 4.1vw, 17px);
+  }
+  #watchFull,
+  #exitCinema {
+    grid-row: 1 / 3;
+    padding-inline: 6px;
+  }
+  #exitCinema {
+    grid-column: 3;
+  }
+  #watchFull {
+    grid-column: 2;
+  }
+  #matchNo {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #board #teams button {
+    padding: 3px;
+  }
+  #boardHint {
+    font-size: 11px;
+  }
+  #teams i {
+    display: none;
+  }
+  #roster {
+    scrollbar-width: thin;
+  }
+  #legend {
+    gap: 1em;
+  }
+  .filmControls button {
+    flex: auto;
+  }
+}
+@media (min-aspect-ratio: 7/6) and (max-height: 620px) {
+  #board .layout {
+    grid-template-columns: minmax(0, 1fr) clamp(270px, 44vw, 465px);
+    gap: 8px;
+  }
+  #boardMeta {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .filmMain {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(31vw, 252px);
+    gap: 10px;
+  }
+  #footage {
+    max-height: calc(100dvh - var(--t) - var(--b) - 145px);
+    object-fit: contain;
+  }
+  #moments {
+    flex-direction: column;
+    margin: 0;
+    max-height: calc(100dvh - var(--t) - var(--b) - 78px);
+  }
+  #moments button {
+    min-width: 0;
+  }
+  .filmControls button {
+    padding: 0 6px;
+  }
+  #clipInfo {
+    font-size: 11px;
+    flex-basis: 100%;
+    order: 6;
+  }
+}
+[data-hotkey]::after {
+  content: ' [' attr(data-hotkey) ']';
+}
+@media (any-pointer: coarse), (max-width: 760px), (max-width: 980px) and (max-height: 560px) {
+  [data-hotkey]::after {
+    content: none;
+  }
+}
 
 </style></head>
 <body>
@@ -777,13 +1819,13 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
 <div id="sub">光墙生存<i></i><small>SURVIVAL  /  5.0</small></div>
 <div id="choice">
 <button id="arena" class="on"><svg viewBox="0 0 24 24"><path d="M4 21V10L15 3h5v13l-8 5H8V11l8-5v8l-4 2"/></svg>光墙生存</button>
-<button id="observe" title="纯观战 · 按当前赛制开始全 AI 比赛，不参与驾驶"><svg viewBox="0 0 24 24"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="4"/></svg>开局观战　[O]</button>
+<button id="observe" data-hotkey="O" title="纯观战 · 按当前赛制开始全 AI 比赛，不参与驾驶"><svg viewBox="0 0 24 24"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="4"/></svg>开局观战</button>
 </div>
 <div id="formats"><button id="squad">车队战</button><button id="hunt">单车突围</button><button id="solo">自由生存</button></div>
 <div id="routes"><strong id="track"></strong></div><div id="info"></div>
 <button class="primary" id="start"><span>进入竞技场</span><small>ENTER</small><svg viewBox="0 0 32 20"><path d="M0 1h8l8 9-8 9H0l8-9zm13 0h8l8 9-8 9h-8l8-9z"/></svg></button>
 <button id="spotlight"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2L18 10L4 18Z"/></svg>精彩回放<span id="reelTitle"></span><small id="reelSeed"></small></button>
-<div id="spectate"><button id="featured">▷　经典回放 · 空中截击</button><button id="watch">可接管观战　[V]</button></div>
+<div id="spectate"><button id="featured">▷　经典回放 · 空中截击</button><button id="watch" data-hotkey="V">可接管观战</button></div>
 </div>
 <div id="bottom"><div id="guide"><button id="help"><kbd>H</kbd> 驾驶指南</button><span><kbd>←</kbd><kbd>→</kbd> 切换赛制</span></div>
 <div id="paints"><span>车身涂装<small>DRAG TO ROTATE</small></span></div></div>
@@ -794,14 +1836,16 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
 </div>
 <section id="hud" hidden>
 <div id="pos"><small id="posLabel"></small><br><b id="rank"></b><i id="total">/ 12</i></div><div id="status"></div><button hidden id="order"></button><button hidden id="watching"></button>
-<div id="broadcastBar" hidden><button id="intel">战术显示 [Z]</button><button id="switchCam">切换车手 [N]</button><button id="rate" title="切换播放速度 [Y]"></button><button id="autoCam" hidden></button><button id="jumpClip" hidden>看夹击 [J]</button></div>
+<div id="broadcastBar" hidden><button id="intel" data-hotkey="Z">战术显示</button><button id="switchCam" data-hotkey="N">切换车手</button><button id="rate" data-hotkey="Y" title="切换播放速度 [Y]"></button><button id="autoCam" data-hotkey="D" hidden></button><button id="jumpClip" data-hotkey="J" hidden>看夹击</button></div>
 <div id="elite"></div><div hidden id="recovery"></div><div id="timer"><small id="lap"></small><br><strong id="elapsed"></strong></div>
 <button id="hold" class="icon" title="暂停 Esc"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
-<div id="mapbox"><button hidden id="scope">战术俯视　[X]</button><small id="tier"></small><canvas id="map" width="430" height="430"></canvas></div>
+<button id="angle" aria-label="切换视角" title="切换视角 C"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<div id="mapbox"><button id="liveMap" title="战术地图 Z" aria-label="战术地图"><canvas id="map" width="430" height="430"></canvas><span>战术地图</span></button><button hidden id="scope" title="战术俯视 X">战术俯视</button><small id="tier"></small></div>
+<div id="pilot" hidden></div>
 <div id="dash"><small id="ready"></small><br><span id="speed">000</span><i>KM/H</i><div id="meter"><div id="power"></div></div><div id="charge"><small id="burn">BOOST</small><small id="percent"></small></div></div>
 <div id="hint"><span><kbd>A</kbd><kbd>D</kbd> 转向</span><span><kbd>W</kbd> 加速</span><span><kbd>S</kbd> 刹车</span><span><kbd>Shift</kbd> 冲刺</span><span id="jumpKey"><kbd>空格</kbd> 腾跃</span><span><kbd>C</kbd> 视角</span></div>
 <div id="sign" hidden></div><div id="count"></div><div id="note"></div><div id="ticker"></div>
-<div id="touch"><div><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button></div><div><button id="jumpTouch" data-key="Space">腾跃</button><button data-key="KeyS">刹车</button><button data-key="KeyW">加速</button><button data-key="ShiftLeft">冲刺</button></div></div>
+<div id="touch"><div><button aria-label="左转" data-key="KeyA">◀</button><button aria-label="右转" data-key="KeyD">▶</button></div><div><button id="jumpTouch" data-key="Space">腾跃</button><button data-key="ShiftLeft">冲刺</button><button data-key="KeyS">刹车</button><button data-key="KeyW">加速</button></div></div>
 </section>
 <section id="layer" hidden><div class="sheet"><div class="eyebrow mono" id="tag"></div><h2 id="title"></h2><div id="copy"></div>
 <button id="highlights" hidden><span></span><small>H　↗</small></button>
@@ -813,7 +1857,7 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
 <section id="board" hidden aria-label="战术与路线图" role="dialog" aria-modal="true">
 <header><strong id="boardTitle"></strong><span id="boardMode"></span><time id="boardTime"></time><button id="boardPause"></button><button id="exitBoard">关闭　ESC</button></header>
 <div class="layout"><div id="plotBox"><canvas id="plot" width="1600" height="1600" aria-label="全场车手路线图"></canvas></div>
-<aside><div id="teams"></div><div class="cols"><span>#</span><span>车手</span><span id="jobTitle"></span><span id="targetTitle"></span></div><div id="roster"></div><div id="boardHint"></div></aside></div>
+<aside><div id="boardDrive" hidden><span id="boardPilot"></span><button id="boardOrder" title="指挥车队 Q"></button></div><div id="teams"></div><div class="cols"><span>#</span><span>车手</span><span id="jobTitle"></span><span id="targetTitle"></span></div><div id="roster"></div><div id="boardHint"></div></aside></div>
 <footer><div id="legend"></div><small id="boardMeta"></small><div id="scrub" hidden><input type="range" min="0" step="0.05" id="timeline" aria-label="查看时间"><button id="entire">全程</button></div></footer>
 </section>
 <dialog id="cinema" aria-labelledby="filmTitle">
@@ -829,7 +1873,7 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
 <path fill-rule="evenodd" d="M0 0H107L123 14V47L108 63H91L121 100H76L45 61H37V100H0V44H82L87 39V29L82 25H0Z"/>
 <path d="M135 0H172V100H135ZM185 0H289V25H185ZM185 35H277V60H222V100H185ZM299 0H394V26H365V100H328V26H299Z"/>
 <path fill="#ff5425" d="M0 0H37V25H0Z"/></g></svg><div class="bootLine"><span id="bootStatus" role="status">正在加载竞技场</span><strong id="bootPercent">0%</strong></div><progress id="bootBar" max="100" value="0"></progress><button id="bootRetry" hidden>重新加载</button><noscript>请开启 JavaScript 后刷新页面。</noscript></div></div>
-<script>(()=>{var a={url:"./riders.bin?v=a911283c6973bd",size:5606321,raw:19047726,table:{far:{Rubber_rear:[0,46872],Carbon_rear:[46872,22284],Titanium_rear:[69156,22608],Arc_rear:[91764,13248],Core_rear:[105012,720],Alloy_rear:[105732,12204],Groove_rear:[117936,5616],Livery_rear:[123552,720],Rubber_front:[124272,34200],Carbon_front:[158472,19944],Titanium_front:[178416,27648],Arc_front:[206064,4608],Core_front:[210672,1008],Alloy_front:[211680,8352],Groove_front:[220032,5688],Livery_front:[225720,288],Carbon_body:[226008,124272],Ceramic_body:[350280,87336],Leather_body:[437616,72e3],Livery_body:[509616,41364],Glass_body:[550980,6912],Alloy_body:[557892,2376],Arc_body:[560268,2880],Titanium_body:[563148,14256],Beam_body:[577404,360],Tail_body:[577764,1152],Core_body:[578916,432],Visor_body:[579348,6696],Groove_body:[586044,7992]},mid:{Rubber_rear:[594036,176256],Carbon_rear:[770292,48960],Titanium_rear:[819252,39312],Arc_rear:[858564,35424],Core_rear:[893988,8064],Alloy_rear:[902052,39024],Groove_rear:[941076,22824],Livery_rear:[963900,6264],Rubber_front:[970164,130176],Carbon_front:[1100340,61452],Titanium_front:[1161792,79776],Arc_front:[1241568,48096],Core_front:[1289664,22896],Alloy_front:[1312560,56088],Groove_front:[1368648,19080],Livery_front:[1387728,4320],Carbon_body:[1392048,344196],Ceramic_body:[1736244,210348],Leather_body:[1946592,192060],Livery_body:[2138652,103644],Glass_body:[2242296,11592],Alloy_body:[2253888,3888],Arc_body:[2257776,9792],Titanium_body:[2267568,49644],Beam_body:[2317212,1152],Tail_body:[2318364,1584],Core_body:[2319948,1224],Visor_body:[2321172,26136],Groove_body:[2347308,21672]},road:{Rubber_rear:[2368980,436536],Carbon_rear:[2805516,114912],Titanium_rear:[2920428,125712],Arc_rear:[3046140,72864],Core_rear:[3119004,46800],Alloy_rear:[3165804,150912],Groove_rear:[3316716,86400],Livery_rear:[3403116,25632],Rubber_front:[3428748,406512],Carbon_front:[3835260,108e3],Titanium_front:[3943260,121248],Arc_front:[4064508,70560],Core_front:[4135068,71424],Alloy_front:[4206492,143568],Groove_front:[4350060,80280],Livery_front:[4430340,16272],Carbon_body:[4446612,870948],Ceramic_body:[5317560,520416],Leather_body:[5837976,416880],Livery_body:[6254856,276588],Glass_body:[6531444,21240],Alloy_body:[6552684,12960],Arc_body:[6565644,45396],Titanium_body:[6611040,197820],Beam_body:[6808860,3096],Tail_body:[6811956,5976],Core_body:[6817932,2808],Visor_body:[6820740,93024],Groove_body:[6913764,51984]},strix:{Rubber_rear:[6965748,539136],Carbon_rear:[7504884,155232],Titanium_rear:[7660116,182736],Arc_rear:[7842852,78336],Core_rear:[7921188,97920],Alloy_rear:[8019108,204480],Groove_rear:[8223588,425088],Livery_rear:[8648676,41472],Rubber_front:[8690148,539136],Carbon_front:[9229284,155232],Titanium_front:[9384516,182736],Arc_front:[9567252,78336],Core_front:[9645588,97920],Alloy_front:[9743508,204480],Groove_front:[9947988,425088],Livery_front:[10373076,41472],Carbon_body:[10414548,2297664],Ceramic_body:[12712212,1215648],Leather_body:[13927860,625968],Livery_body:[14553828,1153440],Glass_body:[15707268,74304],Alloy_body:[15781572,44928],Arc_body:[15826500,157248],Titanium_body:[15983748,713808],Beam_body:[16697556,5184],Tail_body:[16702740,11952],Core_body:[16714692,9792],Visor_body:[16724484,115200],Groove_body:[16839684,123552]},"team-3":[16963236,822235],"best-team":[17785471,869334],"best-hunt":[18654805,129894],"best-solo":[18784699,263027]},script:"./game.js?v=62bd0a6e64af2f"};var t=r=>document.getElementById(r),y=t("bootStatus"),l=t("bootPercent"),f=t("bootBar");function s(r){f.value=r,l.textContent=r+"%"}async function w(){if(!("DecompressionStream"in window))throw new Error("\u6D4F\u89C8\u5668\u7248\u672C\u8FC7\u65E7\uFF0C\u8BF7\u66F4\u65B0\u540E\u91CD\u8BD5");let r=await fetch(a.url);if(!r.ok||!r.body)throw new Error("\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC");let d=0,m=r.body.pipeThrough(new TransformStream({transform(o,e){d+=o.length,s(Math.min(96,Math.floor(d*96/a.size))),e.enqueue(o)}})).pipeThrough(new DecompressionStream("gzip")),_=await new Response(m).arrayBuffer();if(_.byteLength!==a.raw)throw new Error("\u6E38\u620F\u8D44\u6E90\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u5237\u65B0\u9875\u9762");y.textContent="\u6B63\u5728\u88C5\u914D\u8D5B\u8F66",s(98);let u=new TextDecoder,i={};for(let[o,e]of Object.entries(a.table))Array.isArray(e)?i[o]=JSON.parse(u.decode(new Uint8Array(_,...e))):i[o]=Object.fromEntries(Object.entries(e).map(([C,[A,h]])=>[C,new Int16Array(_,A,h/2)]));globalThis.riftData=i;let n=document.createElement("script");if(n.src=a.script,await new Promise((o,e)=>{n.onerror=()=>e(new Error("\u6E38\u620F\u7A0B\u5E8F\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u5237\u65B0\u9875\u9762")),n.onload=o,document.body.append(n)}),delete globalThis.riftData,!t("loading").hidden&&y.isConnected)throw new Error("\u542F\u52A8\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u7684\u786C\u4EF6\u52A0\u901F\u8BBE\u7F6E")}t("bootRetry").onclick=()=>location.reload();w().catch(r=>{y.textContent=r.message.startsWith("\u6D4F\u89C8\u5668")||r.message.startsWith("\u542F\u52A8")?r.message:"\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5",l.hidden=f.hidden=!0,t("bootRetry").hidden=!1});var b=t("copyLink"),c;b.onclick=async()=>{let r=new URL("./",location.href).href;try{await navigator.clipboard.writeText(r),b.textContent="\u5DF2\u590D\u5236",clearTimeout(c),c=setTimeout(()=>b.textContent="\u590D\u5236\u94FE\u63A5",1800)}catch{window.prompt("\u590D\u5236\u6E38\u620F\u94FE\u63A5",r)}};})();
+<script>(()=>{var a={url:"./riders.bin?v=a911283c6973bd",size:5606321,raw:19047726,table:{far:{Rubber_rear:[0,46872],Carbon_rear:[46872,22284],Titanium_rear:[69156,22608],Arc_rear:[91764,13248],Core_rear:[105012,720],Alloy_rear:[105732,12204],Groove_rear:[117936,5616],Livery_rear:[123552,720],Rubber_front:[124272,34200],Carbon_front:[158472,19944],Titanium_front:[178416,27648],Arc_front:[206064,4608],Core_front:[210672,1008],Alloy_front:[211680,8352],Groove_front:[220032,5688],Livery_front:[225720,288],Carbon_body:[226008,124272],Ceramic_body:[350280,87336],Leather_body:[437616,72e3],Livery_body:[509616,41364],Glass_body:[550980,6912],Alloy_body:[557892,2376],Arc_body:[560268,2880],Titanium_body:[563148,14256],Beam_body:[577404,360],Tail_body:[577764,1152],Core_body:[578916,432],Visor_body:[579348,6696],Groove_body:[586044,7992]},mid:{Rubber_rear:[594036,176256],Carbon_rear:[770292,48960],Titanium_rear:[819252,39312],Arc_rear:[858564,35424],Core_rear:[893988,8064],Alloy_rear:[902052,39024],Groove_rear:[941076,22824],Livery_rear:[963900,6264],Rubber_front:[970164,130176],Carbon_front:[1100340,61452],Titanium_front:[1161792,79776],Arc_front:[1241568,48096],Core_front:[1289664,22896],Alloy_front:[1312560,56088],Groove_front:[1368648,19080],Livery_front:[1387728,4320],Carbon_body:[1392048,344196],Ceramic_body:[1736244,210348],Leather_body:[1946592,192060],Livery_body:[2138652,103644],Glass_body:[2242296,11592],Alloy_body:[2253888,3888],Arc_body:[2257776,9792],Titanium_body:[2267568,49644],Beam_body:[2317212,1152],Tail_body:[2318364,1584],Core_body:[2319948,1224],Visor_body:[2321172,26136],Groove_body:[2347308,21672]},road:{Rubber_rear:[2368980,436536],Carbon_rear:[2805516,114912],Titanium_rear:[2920428,125712],Arc_rear:[3046140,72864],Core_rear:[3119004,46800],Alloy_rear:[3165804,150912],Groove_rear:[3316716,86400],Livery_rear:[3403116,25632],Rubber_front:[3428748,406512],Carbon_front:[3835260,108e3],Titanium_front:[3943260,121248],Arc_front:[4064508,70560],Core_front:[4135068,71424],Alloy_front:[4206492,143568],Groove_front:[4350060,80280],Livery_front:[4430340,16272],Carbon_body:[4446612,870948],Ceramic_body:[5317560,520416],Leather_body:[5837976,416880],Livery_body:[6254856,276588],Glass_body:[6531444,21240],Alloy_body:[6552684,12960],Arc_body:[6565644,45396],Titanium_body:[6611040,197820],Beam_body:[6808860,3096],Tail_body:[6811956,5976],Core_body:[6817932,2808],Visor_body:[6820740,93024],Groove_body:[6913764,51984]},strix:{Rubber_rear:[6965748,539136],Carbon_rear:[7504884,155232],Titanium_rear:[7660116,182736],Arc_rear:[7842852,78336],Core_rear:[7921188,97920],Alloy_rear:[8019108,204480],Groove_rear:[8223588,425088],Livery_rear:[8648676,41472],Rubber_front:[8690148,539136],Carbon_front:[9229284,155232],Titanium_front:[9384516,182736],Arc_front:[9567252,78336],Core_front:[9645588,97920],Alloy_front:[9743508,204480],Groove_front:[9947988,425088],Livery_front:[10373076,41472],Carbon_body:[10414548,2297664],Ceramic_body:[12712212,1215648],Leather_body:[13927860,625968],Livery_body:[14553828,1153440],Glass_body:[15707268,74304],Alloy_body:[15781572,44928],Arc_body:[15826500,157248],Titanium_body:[15983748,713808],Beam_body:[16697556,5184],Tail_body:[16702740,11952],Core_body:[16714692,9792],Visor_body:[16724484,115200],Groove_body:[16839684,123552]},"team-3":[16963236,822235],"best-team":[17785471,869334],"best-hunt":[18654805,129894],"best-solo":[18784699,263027]},script:"./game.js?v=a4a1fe67240118"};var t=r=>document.getElementById(r),y=t("bootStatus"),l=t("bootPercent"),f=t("bootBar");function s(r){f.value=r,l.textContent=r+"%"}async function w(){if(!("DecompressionStream"in window))throw new Error("\u6D4F\u89C8\u5668\u7248\u672C\u8FC7\u65E7\uFF0C\u8BF7\u66F4\u65B0\u540E\u91CD\u8BD5");let r=await fetch(a.url);if(!r.ok||!r.body)throw new Error("\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC");let d=0,m=r.body.pipeThrough(new TransformStream({transform(o,e){d+=o.length,s(Math.min(96,Math.floor(d*96/a.size))),e.enqueue(o)}})).pipeThrough(new DecompressionStream("gzip")),_=await new Response(m).arrayBuffer();if(_.byteLength!==a.raw)throw new Error("\u6E38\u620F\u8D44\u6E90\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u5237\u65B0\u9875\u9762");y.textContent="\u6B63\u5728\u88C5\u914D\u8D5B\u8F66",s(98);let u=new TextDecoder,i={};for(let[o,e]of Object.entries(a.table))Array.isArray(e)?i[o]=JSON.parse(u.decode(new Uint8Array(_,...e))):i[o]=Object.fromEntries(Object.entries(e).map(([C,[A,h]])=>[C,new Int16Array(_,A,h/2)]));globalThis.riftData=i;let n=document.createElement("script");if(n.src=a.script,await new Promise((o,e)=>{n.onerror=()=>e(new Error("\u6E38\u620F\u7A0B\u5E8F\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u5237\u65B0\u9875\u9762")),n.onload=o,document.body.append(n)}),delete globalThis.riftData,!t("loading").hidden&&y.isConnected)throw new Error("\u542F\u52A8\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u7684\u786C\u4EF6\u52A0\u901F\u8BBE\u7F6E")}t("bootRetry").onclick=()=>location.reload();w().catch(r=>{y.textContent=r.message.startsWith("\u6D4F\u89C8\u5668")||r.message.startsWith("\u542F\u52A8")?r.message:"\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5",l.hidden=f.hidden=!0,t("bootRetry").hidden=!1});var b=t("copyLink"),c;b.onclick=async()=>{let r=new URL("./",location.href).href;try{await navigator.clipboard.writeText(r),b.textContent="\u5DF2\u590D\u5236",clearTimeout(c),c=setTimeout(()=>b.textContent="\u590D\u5236\u94FE\u63A5",1800)}catch{window.prompt("\u590D\u5236\u6E38\u620F\u94FE\u63A5",r)}};})();
 </script><!--The MIT License
 
 Copyright © 2010-2025 three.js authors
