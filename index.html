@@ -3,7 +3,7 @@
 <meta name="description" content="在三层竞技场里骑行、跃过光墙、与 AI 队友协同封锁。打开即玩，也可以观战或回看精彩瞬间。">
 <link rel="icon" type="image/svg+xml" href="./rift.svg">
 <link rel="canonical" href="https://rt64m.github.io/RIFT/">
-<link rel="preload" as="script" href="./game.js?v=4db5ac5fa6c87c">
+<link rel="preload" as="script" href="./game.js?v=643bddb7ac5c9b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RIFT · 光墙生存">
 <meta property="og:description" content="在三层竞技场里骑行、跃过光墙、与 AI 队友协同封锁。打开即玩，也可以观战或回看精彩瞬间。">
@@ -21,48 +21,19 @@ button:focus-visible{outline:2px solid #fff}
 button:hover{color:#fff}
 [hidden]{display:none!important}
 #world,section,.screen{position:fixed;inset:0;width:100%;height:100%}
-#home{background:linear-gradient(90deg,rgba(5,10,20,.985),rgba(7,12,23,.84) 22%,rgba(6,11,22,.15) 48%,transparent 62%),linear-gradient(0deg,#030711d9,transparent 23%);pointer-events:none}
-#home button,#garage{pointer-events:auto}
 section{animation:appear .24s both}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 h1,h2,p{margin:0}
 .mono,small,kbd{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-weight:600;letter-spacing:.085em}
-.brand{position:absolute;top:5.6%;left:var(--pad);display:flex;align-items:center;gap:.88em;font-size:.81em;letter-spacing:.2em;font-weight:800}
-.mark{width:3.1em;height:1.75em;fill:var(--accent)}
-.brand em{font-weight:500;opacity:.65;font-style:normal}
-#tools{position:fixed;right:4.7vw;top:4.6vh;display:flex;gap:.54rem;z-index:5}
 .icon{display:grid;place-items:center;width:2.56rem;height:2.56rem;background:#070e1db5;border:1px solid #ffffff3d;border-radius:50%;backdrop-filter:blur(8px)}
 .icon:hover{background:#ff5424}
 .icon svg{width:1.25rem;height:1.25rem;stroke:currentColor;fill:none;stroke-width:1.8}
-#garage{position:absolute;top:13%;right:0;bottom:15%;width:61%;cursor:grab}
-#garage:active{cursor:grabbing}
-#deck{position:absolute;top:48.6%;left:var(--pad);transform:translateY(-50%);width:26.3rem}
-#word{display:block;width:100%;overflow:visible}
-#sub{margin-top:1.05rem;display:flex;align-items:center;justify-content:space-between;font-size:1.25em;letter-spacing:.57em;font-weight:900;font-style:italic}
-#sub i{display:block;width:40%;height:1px;background:#ffffff45}
-#sub small{font-size:.52em;font-style:normal;color:#e5eafa;letter-spacing:.22em}
-#choice{display:flex;align-items:center;width:100%;height:5.4em;margin-top:3.75rem;border-top:1px solid #ffffff4a;border-bottom:1px solid #ffffff42;gap:1em}
-#choice>button{flex:1;height:100%;display:flex;align-items:center;justify-content:center;gap:.65em;color:#a8afbd;position:relative;font-size:1.14em;font-weight:700;letter-spacing:.07em}
-#choice button:hover,#choice button.on{color:white}
-#choice button.on:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--accent)}
-#choice svg{fill:none;stroke:currentColor;stroke-width:1.6;width:1.48em;height:1.48em}
-#choice .on svg{color:var(--accent)}
-#info{margin:1.3rem 0 1.65rem;display:flex;align-items:center;gap:.8em;font-size:.89rem;letter-spacing:.06em;color:#c9d4e3}
-#info b{font-weight:600;color:white}
-.sep{width:1px;background:#8e9ba8;height:.85em}
 .primary{display:flex;align-items:center;justify-content:space-between;width:100%;background:#ff5223;height:4.4rem;padding:0 1.85em 0 2em;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);transition:.16s;font-weight:800;color:white}
 .primary:hover{background:#ff6836;transform:translateX(.32rem)}
 .primary span{font-size:1.33em;letter-spacing:.16em;font-style:italic}
 .primary svg{width:2em;height:1.26em;fill:#fff;margin-left:.45rem}
 .primary small{margin-left:auto;opacity:.83;font-size:.72em}
-#bottom{position:absolute;bottom:5.1%;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between}
-#guide{font-size:.86em;letter-spacing:.06em;color:#e0e9fa;display:flex;gap:1.65em;align-items:center}
 kbd{display:inline-block;text-align:center;min-width:1.95em;padding:.35em .45em;margin-right:.25em;font-size:.85em;border:1px solid #e6effc77;border-radius:.28em;color:#f6fafc;line-height:1;background:#21283852}
-#paints{display:flex;align-items:center;gap:.7em}
-#paints>span{display:flex;gap:.9em;align-items:baseline;color:#fff;font-size:.84em;font-weight:800;margin-right:.52em}
-#paints small{color:#d2d7df;font-size:.82em}
-.swatch{width:1.68rem;height:.94rem;transform:skewX(-19deg);background:var(--ink);outline-offset:3px}
-.swatch.on{outline:1.6px solid white}
 #hud{pointer-events:none;text-shadow:0 2px 6px #000b;font-weight:800;background:linear-gradient(180deg,#02071387,transparent 22%,transparent 73%,#0206158c)}
 #pos,#timer,#mapbox,#dash,#note,#ticker,#count,#hint,#hold{position:absolute}
 #pos{left:4.1%;top:5.4%;line-height:.98}
@@ -101,22 +72,10 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
 .secondary{width:100%;padding:1.05em 1.8em;letter-spacing:.13em;font-weight:bold;margin-top:.4em}
 .secondary:hover{background:#ffffff1a}
 #touch{position:absolute;bottom:3.8vh;left:3%;right:3%;display:none;pointer-events:none;justify-content:space-between}
-#touch button{width:4.4em;height:4.4em;margin:0 .2em;background:#081021ae;border:1px solid #fff8;border-radius:50%;pointer-events:auto;font-weight:800}
-#touch button.down{background:#ff5424}
 #loading{position:fixed;inset:0;display:grid;place-items:center;background:#080e18;color:#fff;letter-spacing:.25em;z-index:10}
-@media (pointer:coarse),(max-width:740px){#touch{display:flex}#hint,#guide>span,#info .extra,.primary small{display:none}#dash{bottom:23%;right:4%;font-size:.8rem;width:12rem}#speed{font-size:3.7rem}#mapbox{width:10rem;top:13%}}
-@media(max-aspect-ratio:7/6){:root{--s:min(3.2vw,1.82vh)}#home{background:linear-gradient(0deg,#060d18 9%,#060d18cf 28%,transparent 50%,transparent 74%,#060d1899)}#deck{width:88vw;top:13%;bottom:12%;transform:none;display:flex;flex-direction:column;justify-content:flex-end}#word{width:46%;position:absolute;top:0}#sub{display:none}#garage{top:21%;bottom:36%;width:100%}#choice{margin:0;height:4.6em}#guide>span{display:none}#paints small{display:none}#paints{gap:.9em}#info{margin:1.1rem 0}#mapbox{width:10rem}#tools{top:4.8%}}
-@media(max-height:520px) and (min-aspect-ratio:7/6){:root{--s:2.4vh}#choice{margin-top:1.6rem;height:4em}#sub{margin-top:.45rem}#info{margin:.9em 0}#mapbox{width:10rem}#dash{bottom:22%}}
-#ready{font-size:.77rem;letter-spacing:.11em}#tier{position:absolute;bottom:-1.25em;right:13%;font:700 .90rem Menlo,monospace;color:#e5fbff} @media(max-width:540px){#touch button{width:3.88rem;height:3.88rem}} #choice{height:4.25rem;margin-top:2.1rem}
-#info{margin:1rem 0 1.15rem;font-size:.81rem}
-:is(#formats){display:flex;gap:.45rem;margin-top:1.28rem}
-#formats button{flex:1;background:#0b1528aa;border:1px solid #c1e1ff52;font-size:.85em;padding:.6em 0;letter-spacing:.11em}
-#formats button.on{background:#ff562921;border-color:#ff6b40;color:#ff946c}
-#spectate{margin-top:1.05rem;display:flex;align-items:center;gap:.65rem}
-#spectate button{font-size:.77rem;font-weight:bold;letter-spacing:.04em}
-#spectate #featured{color:#86fff2;border-left:2px solid #86fff2;padding-left:.6rem}
-#spectate #watch{margin-left:auto}
-#grade{background:#070e1db5;border:1px solid #ffffff3d;font-size:.72rem;padding:0 1.1em;border-radius:2rem}
+@media(max-aspect-ratio:7/6){:root{--s:min(3.2vw,1.82vh)}#mapbox{width:10rem}}
+@media(max-height:520px) and (min-aspect-ratio:7/6){:root{--s:2.4vh}#mapbox{width:10rem}#dash{bottom:22%}}
+#ready{font-size:.77rem;letter-spacing:.11em}#tier{position:absolute;bottom:-1.25em;right:13%;font:700 .90rem Menlo,monospace;color:#e5fbff}
 #status{position:absolute;left:4.2%;top:18.8%;font-size:.77em;letter-spacing:.11em;color:#e3edf8}
 #status span{margin-right:1em}
 #ticker{top:29%}
@@ -124,18 +83,13 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
 @media(max-aspect-ratio:7/6){#order{top:19%}#hud #ticker{top:24%}}
 #watching{pointer-events:auto;position:absolute;bottom:13%;left:4%;font-size:.82rem;background:#081526db;border-left:2px solid #82ffe8;padding:.72em .95em;color:#a6fff1}
 #hud #lap{white-space:nowrap}
-@media(max-aspect-ratio:7/6){#spectate{margin-top:.65rem}#formats{margin-top:.5rem}#formats button{padding:.37em}#choice{height:3.2rem}#status{top:14%}#ticker{top:18%}#watching{bottom:22%}}
-@media(max-height:550px){#spectate{margin-top:.52rem}#choice{margin-top:.6rem;height:3.5rem}#formats{margin-top:.6rem}#info{margin:.65rem 0}#watching{bottom:34%}}
-#routes{display:flex;align-items:center;margin-top:1.04rem;gap:1rem}
-#routes button{font-weight:bold;font-size:.81rem;letter-spacing:.08em;color:#aab8ca;padding:.2rem 0 .4rem;border-bottom:2px solid transparent}
-#routes button.on{color:#bcff78;border-color:#bcff78}
-#routes+ #info{margin:.97rem 0 1.24rem}
+@media(max-aspect-ratio:7/6){#status{top:14%}#ticker{top:18%}#watching{bottom:22%}}
+@media(max-height:550px){#watching{bottom:34%}}
 #elite{position:absolute;top:14.5%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#ffda8b;font-size:.72rem;letter-spacing:.095em}
 #tier{white-space:nowrap}
 #recovery{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);text-align:center;min-width:12rem;background:#11182dde;color:#ffcd96;padding:.68em 1em;font-size:.88rem;letter-spacing:.12em;border-bottom:.18rem solid #ff8855}
-@media(max-aspect-ratio:7/6),(max-height:620px){#routes{margin-top:.34rem}#routes+ #info{margin:.4rem 0 .65rem}#routes button{font-size:.77rem}#elite{top:12%;font-size:.68rem}#recovery{bottom:38%}}
+@media(max-aspect-ratio:7/6),(max-height:620px){#elite{top:12%;font-size:.68rem}#recovery{bottom:38%}}
 
-#track{font-size:.89em;letter-spacing:.12em;color:#9cfff0}
 #sign{position:absolute;left:50%;top:18.2%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:stretch;gap:2px;filter:drop-shadow(0 3px 12px #02081969);font-size:.88rem;letter-spacing:.1em;line-height:1.04;--hue:#80eaff}
 #sign b,#sign i{background:linear-gradient(115deg,#06112dea,#0b1725eb);padding:.75em 1.16em .71em;display:flex;align-items:center}
 #sign i{font:800 .91em Menlo,monospace;letter-spacing:.04em}
@@ -157,12 +111,6 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
 #sign[data-kind="chord"] b{color:#d7ff9a}
 @media(max-height:520px){#scope{top:calc(100% + 1.35rem)}}
 
-#observe.on:after {
-  background: #65f5df !important;
-}
-#observe.on svg {
-  color: #65f5df;
-}
 #broadcastBar {
   position: absolute;
   left: 4.1%;
@@ -493,13 +441,6 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
 #board .rider:disabled {
   cursor: default;
 }
-#choice #observe {
-  color: #86fff2;
-  font-size: 1.04em;
-}
-#choice #observe:hover {
-  background: #81fff216;
-}
 #highlights {
   color: #ffb798;
   border-color: #ff825e88;
@@ -646,35 +587,6 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
     flex-basis: 100%;
   }
 }
-#spotlight {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.78rem 1rem;
-  margin-top: 0.85rem;
-  width: 100%;
-  color: #e4fffc;
-  border: 1px solid #6be4db70;
-  background: linear-gradient(100deg, #12343bd9, #0a1d2dcc);
-  font-weight: 800;
-  font-size: 0.9rem;
-}
-#spotlight svg {
-  width: 1rem;
-  height: 1rem;
-  fill: #78ffe4;
-}
-#spotlight span {
-  color: #81fbe5;
-  font-size: 0.81rem;
-  padding-left: 0.72rem;
-  border-left: 1px solid #87dfdb70;
-}
-#spotlight small {
-  margin-left: auto;
-  color: #9eb9c4;
-}
-#spotlight:hover,
 #watchFull:hover {
   background: #214853;
 }
@@ -685,21 +597,6 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
   border: 1px solid #57958e;
   padding: 0.54em 0.85em;
 }
-@media (min-aspect-ratio: 7/6) and (max-height: 620px) {
-  #spotlight {
-    margin-top: 0.55rem;
-    padding: 0.53rem 1rem;
-  }
-  #deck {
-    max-height: 78vh;
-    overflow-y: auto;
-    touch-action: pan-y;
-  }
-  #deck * {
-    touch-action: pan-y;
-  }
-}
-#copyLink,
 #bootRetry {
   color: #aefff3;
   background: #081822ed;
@@ -709,7 +606,6 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
   font-size: 0.78rem;
   font-weight: bold;
 }
-#copyLink:hover,
 #bootRetry:hover {
   background: #15444a;
 }
@@ -755,14 +651,16 @@ h2{font-style:italic;font-size:3.3rem;font-weight:900;margin:.35em 0 .5em;letter
   padding: 0.75rem 1rem;
   margin-top: 1rem;
 }
-@media (max-width: 550px) {
-  #tools {
-    gap: 0.35rem;
-  }
-  #grade,
-  #copyLink {
-    padding: 0 0.7em;
-  }
+#copyLink span:not(:empty) {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  padding: 0.55em 1em;
+  color: #aefff3;
+  background: #081822ed;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
 }
 /* Maps share the same controls on the file and web builds. */
 :root {
@@ -779,6 +677,34 @@ body {
 #hud,
 #garage {
   -webkit-touch-callout: none;
+}
+/* Keep the return button reachable without scrolling through the full guide. */
+#layer[data-screen='guide'] .sheet {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  min-height: 0;
+  max-height: min(91dvh, calc(100dvh - var(--t) - var(--b) - 30px));
+}
+#layer[data-screen='guide'] #copy {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.4em;
+  scrollbar-width: thin;
+}
+#layer[data-screen='guide'] #copy article:first-child {
+  margin-top: 0;
+}
+@media (max-height: 430px) {
+  #layer[data-screen='guide'] #tag {
+    display: none;
+  }
+  #layer[data-screen='guide'] .sheet {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  #layer[data-screen='guide'] h2 {
+    font-size: 1.5em;
+    margin: 0 0 0.4em;
+  }
 }
 #liveMap {
   position: relative;
@@ -941,114 +867,14 @@ body {
     width: 18px;
     height: 18px;
   }
-  #tools {
-    top: var(--top);
-    right: var(--right);
-    gap: 5px;
-  }
-  #tools :is(#grade, #copyLink) {
-    font-size: 11px;
-    padding: 0 10px;
-    letter-spacing: 0;
-  }
-  .brand {
-    top: calc(var(--top) + 10px);
-    left: var(--pad);
-    font-size: 11px;
-    gap: 6px;
-    letter-spacing: 0.12em;
-  }
-  .brand .mark {
-    width: 28px;
-  }
-  #bottom {
-    left: var(--pad);
-    right: max(var(--r), 4.4vw);
-    bottom: var(--low);
-  }
-  #guide > span,
-  #help kbd,
-  #paints small,
   .primary small,
   .secondary small,
   #hint {
     display: none;
   }
-  #guide,
-  #paints {
-    font-size: 12px;
-  }
-  #help {
-    min-height: 38px;
-    padding: 0 6px;
-  }
-  #paints {
-    gap: 10px;
-  }
-  #paints .swatch {
-    width: 24px;
-    height: 16px;
-    position: relative;
-  }
-  .swatch:before {
-    content: '';
-    position: absolute;
-    inset: -11px -4px;
-  }
-  #deck * {
-    touch-action: pan-y;
-  }
-  #choice {
-    gap: 0;
-    margin: 0;
-    height: clamp(40px, 6.2vh, 56px);
-  }
-  #choice button,
-  #choice #observe {
-    font-size: 1.04em;
-    gap: 0.42em;
-  }
-  #formats {
-    margin-top: 9px;
-    gap: 7px;
-  }
-  #formats button {
-    font-size: 0.97em;
-    min-height: 39px;
-  }
-  #routes {
-    margin-top: 12px;
-  }
-  #routes + #info {
-    font-size: 0.87em;
-    margin: 6px 0 12px;
-    gap: 0.68em;
-  }
-  #track {
-    font-size: 0.92em;
-  }
   .primary {
     height: clamp(46px, 6.7vh, 65px);
     padding: 0 1.65em;
-  }
-  #spotlight {
-    min-height: 41px;
-    margin-top: 8px;
-    font-size: 0.94em;
-    gap: 0.55rem;
-    padding: 0.7em 0.86em;
-  }
-  #spectate {
-    margin-top: 0;
-    gap: 5px;
-  }
-  #spectate button {
-    min-height: 38px;
-    font-size: 0.84em;
-  }
-  #spectate #featured {
-    border: 0;
-    padding: 0;
   }
   #layer {
     padding: var(--top) var(--right) var(--low) var(--left);
@@ -1218,13 +1044,82 @@ body {
     bottom: var(--low);
     align-items: flex-end;
   }
-  #touch > div {
+  #pedals {
     display: grid;
     grid-template-columns: repeat(2, var(--key));
     gap: var(--gap);
   }
+  #steer {
+    --turn: 0;
+    --grip: calc(var(--key) * 0.82);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: auto;
+    width: calc(2.6 * var(--key));
+    height: calc(var(--key) * 1.08);
+    margin-bottom: calc(var(--key) * 0.26);
+    border-radius: 100px;
+    border: 1px solid #d5f3ff88;
+    background: linear-gradient(0deg, #071527da, #14243bbb);
+    box-shadow:
+      inset 0 2px 12px #01081799,
+      0 3px 14px #0005;
+    color: #e4faff;
+    cursor: grab;
+  }
+  #steer svg {
+    width: 32%;
+    height: 40%;
+    fill: none;
+    stroke: currentColor;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-width: 2.8;
+  }
+  #steer > * {
+    pointer-events: none;
+  }
+  #steer span {
+    position: absolute;
+    left: calc(50% + var(--turn) * 33%);
+    transform: translateX(-50%);
+    width: var(--grip);
+    height: var(--grip);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f8fcff, #b3c9df);
+    border: 1px solid #fff;
+    box-shadow: 0 2px 7px #0008;
+    display: grid;
+    place-items: center;
+    color: #293c54;
+    transition: left 100ms ease-out;
+  }
+  #steer span::before {
+    content: '';
+    height: 34%;
+    width: 2px;
+    box-shadow:
+      -5px 0 currentColor,
+      5px 0 currentColor;
+    background: currentColor;
+    transform: skewX(-12deg);
+  }
+  #steer.down {
+    cursor: grabbing;
+    border-color: #ff916a;
+  }
+  #steer.down span {
+    background: var(--accent);
+    border-color: #ffb79b;
+    color: white;
+    transition: none;
+  }
   #touch button {
-    margin: 0;
+    pointer-events: auto;
+    border-radius: 50%;
+    font-weight: 800;
     width: var(--key);
     height: var(--key);
     font-size: clamp(13px, 3.5vmin, 18px);
@@ -1233,11 +1128,6 @@ body {
     box-shadow:
       inset 0 0 12px #bdefff17,
       0 3px 14px #0003;
-  }
-  #touch > div:first-child button {
-    font-size: calc(var(--key) * 0.35);
-    color: #e2fcff;
-    border-radius: 29%;
   }
   #touch [data-key='KeyW'] {
     background: #d94016cf;
@@ -1310,22 +1200,6 @@ body {
 }
 @media (max-aspect-ratio: 7/6) and (max-width: 760px),
   (max-aspect-ratio: 7/6) and (any-pointer: coarse) {
-  #deck {
-    width: auto;
-    right: var(--pad);
-    top: calc(var(--top) + 52px);
-    bottom: calc(var(--low) + 47px);
-  }
-  #deck > * {
-    flex-shrink: 0;
-  }
-  #word {
-    width: min(44vw, 240px);
-  }
-  #garage {
-    top: 18%;
-    bottom: 40%;
-  }
   #elite {
     display: none;
   }
@@ -1346,10 +1220,10 @@ body {
   }
   #dash,
   #hud.piloting #dash {
-    bottom: calc(var(--low) + var(--key) + var(--gap));
+    bottom: calc(var(--low) + 1.34 * var(--key) + var(--gap));
     left: var(--left);
     transform: none;
-    width: calc(var(--key) * 2 + var(--gap));
+    width: calc(var(--key) * 2.6);
     text-align: left;
   }
   #speed {
@@ -1386,43 +1260,7 @@ body {
     width: 86%;
   }
 }
-@media (max-width: 410px) {
-  .brand {
-    display: none;
-  }
-  #paints span {
-    display: none;
-  }
-  #spotlight small {
-    display: none;
-  }
-  #tools :is(#grade, #copyLink) {
-    padding: 0 8px;
-  }
-}
 @media (max-aspect-ratio: 7/6) and (max-height: 690px) {
-  #deck {
-    bottom: calc(var(--low) + 38px);
-  }
-  #choice,
-  #formats button,
-  #spotlight {
-    min-height: 36px;
-    height: 36px;
-  }
-  #formats,
-  #spotlight {
-    margin-top: 5px;
-  }
-  #routes {
-    margin-top: 5px;
-  }
-  #routes + #info {
-    margin: 3px 0 6px;
-  }
-  #word {
-    width: 35vw;
-  }
   #hud #ticker {
     display: none;
   }
@@ -1439,61 +1277,6 @@ body {
 }
 @media (min-aspect-ratio: 7/6) and (max-height: 560px) and (max-width: 980px),
   (min-aspect-ratio: 7/6) and (any-pointer: coarse) {
-  #deck {
-    top: var(--top);
-    bottom: calc(var(--low) + 41px);
-    transform: none;
-    width: clamp(250px, 38vw, 460px);
-    display: flex;
-    flex-direction: column;
-    justify-content: safe center;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    touch-action: pan-y;
-    max-height: none;
-  }
-  #deck > * {
-    flex-shrink: 0;
-  }
-  #word {
-    width: min(56%, 36vh);
-    margin-bottom: 1.6vh;
-  }
-  #sub,
-  .brand {
-    display: none;
-  }
-  #choice {
-    height: clamp(35px, 10.5vh, 52px);
-  }
-  #formats {
-    margin-top: 1.6vh;
-  }
-  #formats button {
-    min-height: clamp(34px, 9.7vh, 46px);
-    padding: 0;
-  }
-  #routes {
-    margin-top: 1.7vh;
-  }
-  #routes + #info {
-    margin: 0.8vh 0 1.8vh;
-  }
-  #spectate button {
-    font-size: max(11px, 0.8rem);
-    min-height: 36px;
-  }
-  #spotlight {
-    min-height: 36px;
-    padding: 0 8px;
-    margin-top: 1.6vh;
-  }
-  #spotlight small {
-    display: none;
-  }
-  #start {
-    height: clamp(40px, 11vh, 63px);
-  }
   #layer .sheet {
     width: min(100%, 520px);
   }
@@ -1593,15 +1376,6 @@ body {
   }
   #layer[data-screen='pause'] article {
     margin: 0.4em 0;
-  }
-  #word {
-    width: 104px;
-  }
-  #routes {
-    display: none;
-  }
-  #routes + #info {
-    margin: 6px 0;
   }
   #hud #ticker {
     display: none;
@@ -1807,6 +1581,581 @@ body {
   }
 }
 
+#sign[data-kind='mark'] {
+  --hue: #52fff2;
+  letter-spacing: 0.035em;
+}
+#sign[data-kind='mark'] b {
+  font-variant-numeric: tabular-nums;
+}
+:lang(en) #board #teams button {
+  padding-inline: 0.5em;
+}
+:lang(en) #board .rider span {
+  white-space: normal;
+  line-height: 1;
+}
+@media (max-width: 760px), (max-height: 560px) {
+  :lang(en) #board header {
+    gap: 0.35em;
+  }
+  :lang(en) #board #teams button {
+    padding-inline: 0.32em;
+  }
+  :lang(en) #board header button,
+  :lang(en) #board #teams button {
+    letter-spacing: 0;
+  }
+  :lang(en) #sign[data-kind='mark'] {
+    font-size: 11px;
+  }
+}
+/* The bike is rendered in #world. The garage grid reserves its drag area. */
+:root {
+  --side: clamp(14px, 5.7vw, 8rem);
+  --inset-l: calc(var(--side) + var(--l));
+  --inset-r: calc(var(--side) + var(--r));
+  --inset-t: calc(var(--t) + clamp(12px, 4.5vh, 3.2rem));
+  --inset-b: calc(var(--b) + clamp(10px, 4.5vh, 3.2rem));
+  --tool-size: clamp(42px, 2.8rem, 58px);
+}
+#home {
+  display: grid;
+  padding: var(--inset-t) var(--inset-r) var(--inset-b) var(--inset-l);
+  grid-template-columns: min(32vw, 27rem) 1fr;
+  grid-template-rows: var(--tool-size) minmax(0, 1fr) auto;
+  align-items: center;
+  background:
+    linear-gradient(
+      90deg,
+      #040913f7 0%,
+      #060c18dc 19%,
+      #07102196 34%,
+      #070c1908 52%,
+      transparent 62%
+    ),
+    linear-gradient(0deg, #030713ea, transparent 24%);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  font-size: max(12px, 0.8rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+.mark {
+  width: 2.85em;
+  fill: var(--accent);
+}
+.brand em {
+  font-weight: 400;
+  opacity: 0.6;
+  font-style: normal;
+}
+#tools {
+  position: fixed;
+  top: var(--inset-t);
+  right: var(--inset-r);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  padding-inline: 0.25rem;
+  background: #070e1dd4;
+  backdrop-filter: blur(12px);
+  border-radius: 100px;
+}
+#tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tool-size);
+  height: var(--tool-size);
+  background: none;
+  border: none;
+  border-radius: 50%;
+  backdrop-filter: none;
+  outline-offset: -3px;
+}
+#tools #grade {
+  width: auto;
+  gap: 0.55em;
+  padding: 0 0.85em;
+  border-radius: 4em;
+  font-size: max(12px, 0.8rem);
+  font-weight: 700;
+}
+#tools svg,
+#links svg,
+#broadcast svg {
+  width: clamp(18px, 1.28rem, 26px);
+  height: clamp(18px, 1.28rem, 26px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+#garage {
+  grid-area: 2 / 2;
+  cursor: grab;
+  align-self: stretch;
+  margin-right: calc(-1 * var(--inset-r));
+}
+#garage:active {
+  cursor: grabbing;
+}
+#deck {
+  grid-area: 2 / 1;
+}
+#word {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+#sub {
+  margin-top: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-size: 1.21rem;
+  letter-spacing: 0.46em;
+  font-weight: 900;
+  font-style: italic;
+  white-space: nowrap;
+}
+#sub i {
+  flex: 1;
+  height: 1px;
+  background: #ffffff4d;
+}
+#track {
+  font:
+    600 0.66em Arial,
+    sans-serif;
+  letter-spacing: 0.095em;
+  color: #d3dae6;
+}
+:lang(en) #sub {
+  font-size: 1.08rem;
+  letter-spacing: 0.03em;
+}
+:lang(en) #track {
+  letter-spacing: 0.02em;
+}
+#launch {
+  margin-top: clamp(28px, 7.8vh, 4.6rem);
+}
+#formats {
+  display: flex;
+  border-bottom: 1px solid #ffffff42;
+}
+#formats button {
+  flex: 1;
+  position: relative;
+  color: #b7c1d0;
+  min-height: max(44px, 3.45rem);
+  font-weight: 700;
+  letter-spacing: 0.065em;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+:lang(en) #formats button {
+  font-size: min(1.17vw, 1rem);
+  letter-spacing: 0;
+}
+#formats [aria-pressed='true'] {
+  color: white;
+}
+#formats [aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: skewX(-20deg);
+}
+#info {
+  margin: 1.15rem 0 1.75rem;
+  font-size: max(13px, 0.92rem);
+  letter-spacing: 0.045em;
+  color: #d6deea;
+  line-height: 1.45;
+}
+:lang(en) #info {
+  letter-spacing: 0;
+}
+#start {
+  height: clamp(54px, 4.3rem, 92px);
+  color: white;
+  background: linear-gradient(110deg, #ff622b, #fa4115);
+}
+#start:focus-visible {
+  outline-offset: -5px;
+}
+#links,
+#paints {
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(13px, 0.92rem, 21px);
+  font-weight: 700;
+}
+#links {
+  grid-column: 1;
+  gap: min(2.6vw, 2.2em);
+  white-space: nowrap;
+}
+#links button {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: 44px;
+  letter-spacing: 0.05em;
+  color: #edf2fb;
+}
+:lang(en) #links button {
+  letter-spacing: 0;
+}
+#links svg {
+  color: #c3cedf;
+}
+#paints {
+  grid-column: 2;
+  justify-self: end;
+}
+#paints span {
+  display: flex;
+  align-items: baseline;
+  gap: 1em;
+  margin-right: 1.2em;
+}
+#paints small {
+  font-size: 0.76em;
+  color: #c4cfdf;
+}
+.swatch {
+  display: grid;
+  place-items: center;
+  width: max(44px, 2.68rem);
+  height: max(44px, 2.68rem);
+}
+.swatch::before {
+  content: '';
+  width: 64%;
+  height: 36%;
+  transform: skewX(-19deg);
+  background: var(--ink);
+  outline-offset: 3px;
+}
+.swatch[aria-pressed='true']::before {
+  outline: 2px solid white;
+}
+#broadcast {
+  width: min(92vw, 29rem);
+  max-width: calc(100vw - 2 * max(var(--l), var(--r)) - 16px);
+  inset-block: var(--t) var(--b);
+  max-height: calc(100dvh - var(--t) - var(--b) - 16px);
+  margin: auto;
+  padding: clamp(16px, 2rem, 40px);
+  color: #f7f9ff;
+  background: linear-gradient(140deg, #142238, #080f1d 80%);
+  border: 1px solid #cad6ff35;
+  border-top: 3px solid var(--accent);
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-size: max(15px, 1rem);
+}
+#broadcast,
+#broadcast * {
+  touch-action: pan-y;
+}
+#broadcast::backdrop {
+  background: #020611b8;
+  backdrop-filter: blur(10px);
+}
+#broadcast header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#broadcastTitle {
+  margin: 0;
+  font-size: 1.65em;
+  letter-spacing: 0.02em;
+}
+#dismiss {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  margin-right: -10px;
+}
+#watchMode {
+  margin: 1.25em 0;
+  font-size: 0.8em;
+  letter-spacing: 0.1em;
+}
+#broadcast > button {
+  display: flex;
+  width: 100%;
+  gap: 1em;
+  align-items: center;
+  padding: 1em 0.35em;
+  border-top: 1px solid #ffffff26;
+  text-align: left;
+  font-weight: bold;
+}
+#broadcast span {
+  flex: 1;
+}
+#broadcast em,
+#broadcast small {
+  display: block;
+  font-size: 0.8em;
+  color: #bac8d9;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+}
+#broadcast em {
+  margin-top: 0.3em;
+}
+#broadcast > button svg {
+  color: #91ffed;
+}
+@media (hover: hover) {
+  #tools button:hover,
+  #links button:hover,
+  #links button:hover svg,
+  #formats button:hover,
+  #dismiss:hover {
+    color: #ff916a;
+  }
+  #broadcast > button:hover {
+    background: #c9f8ff0d;
+  }
+  #start:hover {
+    filter: brightness(1.13);
+  }
+  .swatch:hover::before {
+    filter: brightness(1.18);
+  }
+}
+@media (any-pointer: coarse), (max-width: 760px), (max-height: 560px) {
+  #broadcast kbd,
+  #paints small,
+  #start small {
+    display: none;
+  }
+}
+@media (min-aspect-ratio: 7/6) and (max-width: 980px),
+  (min-aspect-ratio: 7/6) and (max-height: 600px) {
+  :root {
+    --side: 4.2vw;
+    --inset-l: max(var(--side), var(--l) + 10px);
+    --inset-r: max(var(--side), var(--r) + 10px);
+    --tool-size: 42px;
+    --inset-t: calc(var(--t) + 3.4vh);
+    --inset-b: calc(var(--b) + 1.8vh);
+  }
+  #home {
+    grid-template-columns: 35vw 1fr;
+    grid-template-rows: 0 minmax(0, 1fr) auto;
+  }
+  .brand,
+  #track {
+    display: none;
+  }
+  #garage {
+    margin-top: var(--tool-size);
+  }
+  #word {
+    width: min(88%, 52vh);
+  }
+  #sub {
+    font-size: 1.05rem;
+    margin-top: 0.38rem;
+  }
+  #launch {
+    margin-top: clamp(8px, 4.2vh, 28px);
+  }
+  #formats button {
+    font-size: clamp(13px, 1.8vw, 18px);
+    letter-spacing: 0.025em;
+  }
+  :lang(en) #formats button {
+    font-size: clamp(11px, 1.55vw, 16px);
+  }
+  #info {
+    margin: 0.8rem 0 1.2rem;
+    font-size: clamp(12px, 1.65vw, 14px);
+    letter-spacing: 0;
+  }
+  #start {
+    height: clamp(44px, 12.5vh, 62px);
+  }
+  #links {
+    gap: 2.8vw;
+  }
+  #links button {
+    gap: 0.45em;
+  }
+  #links svg {
+    width: 16px;
+  }
+}
+@media (min-aspect-ratio: 7/6) and (max-width: 720px) {
+  #paints span {
+    display: none;
+  }
+  #links {
+    gap: 2vw;
+  }
+  #info {
+    font-size: 11.5px;
+  }
+}
+@media (min-aspect-ratio: 7/6) and (max-height: 385px) {
+  #sub,
+  #paints span {
+    display: none;
+  }
+  #launch {
+    margin-top: 2vh;
+  }
+  #info {
+    margin: 0.7vh 0 2.6vh;
+  }
+}
+@media (max-aspect-ratio: 7/6) {
+  :root {
+    --side: 5vw;
+    --inset-t: calc(var(--t) + clamp(16px, 3vh, 38px));
+    --inset-b: calc(var(--b) + 1.3vh);
+    --tool-size: 42px;
+  }
+  #home {
+    grid-template-columns: min(100%, 520px);
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    justify-content: center;
+    background:
+      linear-gradient(0deg, #060d18 7%, #060d18eb 20%, #060d187d 35%, transparent 52%),
+      linear-gradient(180deg, #040b1dc9, transparent 32%);
+  }
+  .brand,
+  #track,
+  #paints span {
+    display: none;
+  }
+  #deck {
+    display: contents;
+  }
+  #identity {
+    grid-area: 1 / 1;
+    width: min(40vw, 16rem);
+    justify-self: start;
+  }
+  #sub {
+    font-size: max(13px, 1rem);
+    margin-top: 0.46em;
+  }
+  :lang(en) #sub {
+    font-size: min(4vw, 1rem);
+  }
+  #garage {
+    grid-area: 2 / 1;
+    margin: 0 calc(-1 * var(--side));
+  }
+  #paints {
+    grid-area: 3 / 1;
+    justify-self: center;
+    margin-bottom: clamp(6px, 2.2vh, 20px);
+  }
+  #launch {
+    grid-area: 4 / 1;
+    margin: 0;
+  }
+  #formats button {
+    font-size: clamp(15px, 4.3vw, 21px);
+    min-height: max(46px, 6vh);
+  }
+  :lang(en) #formats button {
+    font-size: clamp(13px, 3.65vw, 18px);
+  }
+  #info {
+    margin: 1.6vh 0 2.6vh;
+    text-align: center;
+    font-size: clamp(13px, 3.65vw, 18px);
+  }
+  #start {
+    height: clamp(50px, 7vh, 74px);
+  }
+  #links {
+    grid-area: 5 / 1;
+    margin-top: 1.1vh;
+    justify-content: space-evenly;
+    gap: 0;
+  }
+  #links button {
+    flex: 1;
+    justify-content: center;
+    min-height: max(44px, 6vh);
+  }
+  #links button + button::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    height: 1em;
+    background: #fff3;
+  }
+  #tools {
+    padding-inline: 0;
+    --tool-size: 40px;
+  }
+  #tools #grade {
+    padding-inline: 0.72em;
+    gap: 0.35em;
+  }
+  #tools #grade svg {
+    width: 15px;
+  }
+  #tools:has(#copyLink) {
+    --tool-size: clamp(37px, 10.1vw, 44px);
+  }
+}
+@media (max-width: 380px) {
+  #identity {
+    width: 34vw;
+  }
+  #tools {
+    --tool-size: 37px;
+  }
+  #tools #grade svg {
+    display: none;
+  }
+  :lang(en) #links button {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (max-height: 520px) {
+  #broadcast {
+    padding: 10px 20px;
+    width: min(90vw, 520px);
+  }
+  #broadcast > button {
+    padding: 0.42em 0.3em;
+  }
+  #watchMode {
+    margin: 0.6em 0 0.8em;
+  }
+}
+
 </style></head>
 <body>
 <canvas id="world"></canvas>
@@ -1814,54 +2163,71 @@ body {
 <div class="brand"><svg class="mark" viewBox="0 0 48 26"><path d="M0 24 16 2h30L40 9H19l-2 3h20l-5 6H13l-4 6zm17 0 4-4h10l4 4z"/></svg>STRIX <em>/</em> 09</div>
 <div id="garage" title="拖动旋转车身"></div>
 <div id="deck">
+<div id="identity">
 <svg id="word" role="img" aria-label="RIFT" viewBox="0 0 421 104" fill="#fafbff">
 <g transform="translate(24 2) skewX(-14)">
 <path fill-rule="evenodd" d="M0 0H107L123 14V47L108 63H91L121 100H76L45 61H37V100H0V44H82L87 39V29L82 25H0Z"/>
 <path d="M135 0H172V100H135ZM185 0H289V25H185ZM185 35H277V60H222V100H185ZM299 0H394V26H365V100H328V26H299Z"/>
 <path fill="#ff5425" d="M0 0H37V25H0Z"/></g></svg>
-<div id="sub">光墙生存<i></i><small>SURVIVAL  /  5.0</small></div>
-<div id="choice">
-<button id="arena" class="on"><svg viewBox="0 0 24 24"><path d="M4 21V10L15 3h5v13l-8 5H8V11l8-5v8l-4 2"/></svg>光墙生存</button>
-<button id="observe" data-hotkey="O" title="纯观战 · 按当前赛制开始全 AI 比赛，不参与驾驶"><svg viewBox="0 0 24 24"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="4"/></svg>开局观战</button>
+<div id="sub">光墙生存<i></i><small id="track"></small></div>
 </div>
-<div id="formats"><button id="squad">车队战</button><button id="hunt">单车突围</button><button id="solo">自由生存</button></div>
-<div id="routes"><strong id="track"></strong></div><div id="info"></div>
-<button class="primary" id="start"><span>进入竞技场</span><small>ENTER</small><svg viewBox="0 0 32 20"><path d="M0 1h8l8 9-8 9H0l8-9zm13 0h8l8 9-8 9h-8l8-9z"/></svg></button>
-<button id="spotlight"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2L18 10L4 18Z"/></svg>精彩回放<span id="reelTitle"></span><small id="reelSeed"></small></button>
-<div id="spectate"><button id="featured">▷　经典回放 · 空中截击</button><button id="watch" data-hotkey="V">可接管观战</button></div>
+<div id="launch">
+<div id="formats" role="group" aria-label="切换赛制"><button id="squad">车队战</button><button id="hunt">单车突围</button><button id="solo">自由生存</button></div>
+<p id="info" aria-live="polite"></p>
+<button class="primary" id="start"><span>进入竞技场</span><small>回车</small><svg viewBox="0 0 32 20"><path d="M0 1h8l8 9-8 9H0l8-9zm13 0h8l8 9-8 9h-8l8-9z"/></svg></button>
 </div>
-<div id="bottom"><div id="guide"><button id="help"><kbd>H</kbd> 驾驶指南</button><span><kbd>←</kbd><kbd>→</kbd> 切换赛制</span></div>
-<div id="paints"><span>车身涂装<small>DRAG TO ROTATE</small></span></div></div>
+</div>
+<nav id="links">
+<button id="spectate" aria-haspopup="dialog" aria-controls="broadcast"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8l6 4-6 4Z" fill="currentColor" stroke="none"/></svg>观战与回放</button>
+<button id="help" aria-keyshortcuts="H"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>驾驶指南</button>
+</nav>
+<div id="paints" role="group" aria-label="车身涂装"><span>车身涂装<small>拖动旋转</small></span></div>
 </section>
-<div id="tools"><button id="copyLink" type="button" aria-live="polite">复制链接</button><button id="grade">画质　自动</button>
+<dialog id="broadcast" aria-labelledby="broadcastTitle">
+<header><h2 id="broadcastTitle">观战与回放</h2><button id="dismiss" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></header>
+<div id="watchMode" class="eyebrow"></div>
+<button id="observe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3.5"/></svg><span>开局观战<em>全场由 AI 驾驶</em></span><kbd>O</kbd></button>
+<button id="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 11h20M6 11l5 4v7m7-11-5 4v7"/></svg><span>可接管观战<em>随时接手自己的赛车</em></span><kbd>V</kbd></button>
+<button id="spotlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l15 9-15 9Z"/></svg><span>精彩回放<em id="reelTitle"></em></span><small id="reelSeed"></small></button>
+<button id="featured"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v6h6M2 10a10 10 0 1 1 2 8M12 6v6l4 2"/></svg><span>经典回放<em>空中截击</em></span><small>#598945</small></button>
+</dialog>
+<div id="tools"><button id="copyLink" type="button" aria-label="复制链接" title="复制链接"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M7.5 10.5 5 13a4.25 4.25 0 0 0 6 6l2.5-2.5M10.5 7.5 13 5a4.25 4.25 0 0 1 6 6l-2.5 2.5"/></svg><span role="status"></span></button><button id="grade" title="画质 G" aria-labelledby="qualityLabel gradeValue"><span id="qualityLabel" hidden>画质</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span id="gradeValue">自动</span></button>
 <button id="audio" class="icon" aria-label="声音" title="声音 M"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="wave" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
 <button id="full" class="icon" aria-label="全屏" title="全屏 F"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
 </div>
 <section id="hud" hidden>
-<div id="pos"><small id="posLabel"></small><br><b id="rank"></b><i id="total">/ 12</i></div><div id="status"></div><button hidden id="order"></button><button hidden id="watching"></button>
+<div id="pos"><small id="posLabel"></small><br><b id="rank"></b><i id="total">/ 12</i></div><div id="status"></div><button hidden id="order" title="切换车队模式 Q"></button><button hidden id="watching"></button>
 <div id="broadcastBar" hidden><button id="intel" data-hotkey="Z">战术显示</button><button id="switchCam" data-hotkey="N">切换车手</button><button id="rate" data-hotkey="Y" title="切换播放速度 [Y]"></button><button id="autoCam" data-hotkey="D" hidden></button><button id="jumpClip" data-hotkey="J" hidden>看夹击</button></div>
 <div id="elite"></div><div hidden id="recovery"></div><div id="timer"><small id="lap"></small><br><strong id="elapsed"></strong></div>
 <button id="hold" class="icon" title="暂停 Esc"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
 <button id="angle" aria-label="切换视角" title="切换视角 C"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
 <div id="mapbox"><button id="liveMap" title="战术地图 Z" aria-label="战术地图"><canvas id="map" width="430" height="430"></canvas><span>战术地图</span></button><button hidden id="scope" title="战术俯视 X">战术俯视</button><small id="tier"></small></div>
 <div id="pilot" hidden></div>
-<div id="dash"><small id="ready"></small><br><span id="speed">000</span><i>KM/H</i><div id="meter"><div id="power"></div></div><div id="charge"><small id="burn">BOOST</small><small id="percent"></small></div></div>
+<div id="dash"><small id="ready"></small><br><span id="speed">000</span><i>KM/H</i><div id="meter"><div id="power"></div></div><div id="charge"><small id="burn">冲刺</small><small id="percent"></small></div></div>
 <div id="hint"><span><kbd>A</kbd><kbd>D</kbd> 转向</span><span><kbd>W</kbd> 加速</span><span><kbd>S</kbd> 刹车</span><span><kbd>Shift</kbd> 冲刺</span><span id="jumpKey"><kbd>空格</kbd> 腾跃</span><span><kbd>C</kbd> 视角</span></div>
 <div id="sign" hidden></div><div id="count"></div><div id="note"></div><div id="ticker"></div>
 <div id="destroyed" role="status" hidden>完全击毁</div>
-<div id="touch"><div><button aria-label="左转" data-key="KeyA">◀</button><button aria-label="右转" data-key="KeyD">▶</button></div><div><button id="jumpTouch" data-key="Space">腾跃</button><button data-key="ShiftLeft">冲刺</button><button data-key="KeyS">刹车</button><button data-key="KeyW">加速</button></div></div>
+<div id="touch">
+<div id="steer" role="slider" tabindex="0" aria-label="左右滑动转向，松开回正" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+<span aria-hidden="true"></span>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</div>
+<div id="pedals"><button id="jumpTouch" data-key="Space">腾跃</button><button data-key="ShiftLeft">冲刺</button><button data-key="KeyS">刹车</button><button data-key="KeyW">加速</button></div>
+</div>
 </section>
-<section id="layer" hidden><div class="sheet"><div class="eyebrow mono" id="tag"></div><h2 id="title"></h2><div id="copy"></div>
+<section id="layer" hidden><div class="sheet">
+<div class="eyebrow mono" id="tag"></div><h2 id="title"></h2><div id="copy"></div>
 <button id="highlights" hidden><span></span><small>H　↗</small></button>
 <button id="review" hidden>本局光墙回放<small>L　↗</small></button>
-<button class="primary" id="resume"><span></span><small>ENTER ↵</small></button>
+<button class="primary" id="resume"><span></span><small>回车 ↵</small></button>
 <button class="secondary" id="again">重新开始<small>R</small></button>
 <button class="secondary" id="back">返回车库<small>ESC</small></button>
 </div></section>
 <section id="board" hidden aria-label="战术、光墙回放与路线图" role="dialog" aria-modal="true">
 <header><strong id="boardTitle"></strong><span id="boardMode"></span><time id="boardTime"></time><button id="boardPause"></button><button id="exitBoard">关闭　ESC</button></header>
 <div class="layout"><div id="plotBox"><canvas id="plot" width="1600" height="1600" aria-label="全场车手与轨迹"></canvas></div>
-<aside><div id="boardDrive" hidden><span id="boardPilot"></span><button id="boardOrder" title="指挥车队 Q"></button></div><div id="teams"></div><div class="cols"><span>#</span><span>车手</span><span id="jobTitle"></span><span id="targetTitle"></span></div><div id="roster"></div><div id="boardHint"></div></aside></div>
+<aside><div id="boardDrive" hidden><span id="boardPilot"></span><button id="boardOrder" title="切换车队模式 Q"></button></div><div id="teams"></div><div class="cols"><span>#</span><span>车手</span><span id="jobTitle"></span><span id="targetTitle"></span></div><div id="roster"></div><div id="boardHint"></div></aside></div>
 <footer><div id="legend"></div><small id="boardMeta"></small><div id="scrub" hidden><input type="range" min="0" step="0.05" id="timeline" aria-label="查看时间"><button id="entire">全程路线</button></div></footer>
 </section>
 <dialog id="cinema" aria-labelledby="filmTitle">
@@ -1877,7 +2243,7 @@ body {
 <path fill-rule="evenodd" d="M0 0H107L123 14V47L108 63H91L121 100H76L45 61H37V100H0V44H82L87 39V29L82 25H0Z"/>
 <path d="M135 0H172V100H135ZM185 0H289V25H185ZM185 35H277V60H222V100H185ZM299 0H394V26H365V100H328V26H299Z"/>
 <path fill="#ff5425" d="M0 0H37V25H0Z"/></g></svg><div class="bootLine"><span id="bootStatus" role="status">正在加载竞技场</span><strong id="bootPercent">0%</strong></div><progress id="bootBar" max="100" value="0"></progress><button id="bootRetry" hidden>重新加载</button><noscript>请开启 JavaScript 后刷新页面。</noscript></div></div>
-<script>(()=>{var a={url:"./riders.bin?v=a911283c6973bd",size:5606321,raw:19047726,table:{far:{Rubber_rear:[0,46872],Carbon_rear:[46872,22284],Titanium_rear:[69156,22608],Arc_rear:[91764,13248],Core_rear:[105012,720],Alloy_rear:[105732,12204],Groove_rear:[117936,5616],Livery_rear:[123552,720],Rubber_front:[124272,34200],Carbon_front:[158472,19944],Titanium_front:[178416,27648],Arc_front:[206064,4608],Core_front:[210672,1008],Alloy_front:[211680,8352],Groove_front:[220032,5688],Livery_front:[225720,288],Carbon_body:[226008,124272],Ceramic_body:[350280,87336],Leather_body:[437616,72e3],Livery_body:[509616,41364],Glass_body:[550980,6912],Alloy_body:[557892,2376],Arc_body:[560268,2880],Titanium_body:[563148,14256],Beam_body:[577404,360],Tail_body:[577764,1152],Core_body:[578916,432],Visor_body:[579348,6696],Groove_body:[586044,7992]},mid:{Rubber_rear:[594036,176256],Carbon_rear:[770292,48960],Titanium_rear:[819252,39312],Arc_rear:[858564,35424],Core_rear:[893988,8064],Alloy_rear:[902052,39024],Groove_rear:[941076,22824],Livery_rear:[963900,6264],Rubber_front:[970164,130176],Carbon_front:[1100340,61452],Titanium_front:[1161792,79776],Arc_front:[1241568,48096],Core_front:[1289664,22896],Alloy_front:[1312560,56088],Groove_front:[1368648,19080],Livery_front:[1387728,4320],Carbon_body:[1392048,344196],Ceramic_body:[1736244,210348],Leather_body:[1946592,192060],Livery_body:[2138652,103644],Glass_body:[2242296,11592],Alloy_body:[2253888,3888],Arc_body:[2257776,9792],Titanium_body:[2267568,49644],Beam_body:[2317212,1152],Tail_body:[2318364,1584],Core_body:[2319948,1224],Visor_body:[2321172,26136],Groove_body:[2347308,21672]},road:{Rubber_rear:[2368980,436536],Carbon_rear:[2805516,114912],Titanium_rear:[2920428,125712],Arc_rear:[3046140,72864],Core_rear:[3119004,46800],Alloy_rear:[3165804,150912],Groove_rear:[3316716,86400],Livery_rear:[3403116,25632],Rubber_front:[3428748,406512],Carbon_front:[3835260,108e3],Titanium_front:[3943260,121248],Arc_front:[4064508,70560],Core_front:[4135068,71424],Alloy_front:[4206492,143568],Groove_front:[4350060,80280],Livery_front:[4430340,16272],Carbon_body:[4446612,870948],Ceramic_body:[5317560,520416],Leather_body:[5837976,416880],Livery_body:[6254856,276588],Glass_body:[6531444,21240],Alloy_body:[6552684,12960],Arc_body:[6565644,45396],Titanium_body:[6611040,197820],Beam_body:[6808860,3096],Tail_body:[6811956,5976],Core_body:[6817932,2808],Visor_body:[6820740,93024],Groove_body:[6913764,51984]},strix:{Rubber_rear:[6965748,539136],Carbon_rear:[7504884,155232],Titanium_rear:[7660116,182736],Arc_rear:[7842852,78336],Core_rear:[7921188,97920],Alloy_rear:[8019108,204480],Groove_rear:[8223588,425088],Livery_rear:[8648676,41472],Rubber_front:[8690148,539136],Carbon_front:[9229284,155232],Titanium_front:[9384516,182736],Arc_front:[9567252,78336],Core_front:[9645588,97920],Alloy_front:[9743508,204480],Groove_front:[9947988,425088],Livery_front:[10373076,41472],Carbon_body:[10414548,2297664],Ceramic_body:[12712212,1215648],Leather_body:[13927860,625968],Livery_body:[14553828,1153440],Glass_body:[15707268,74304],Alloy_body:[15781572,44928],Arc_body:[15826500,157248],Titanium_body:[15983748,713808],Beam_body:[16697556,5184],Tail_body:[16702740,11952],Core_body:[16714692,9792],Visor_body:[16724484,115200],Groove_body:[16839684,123552]},"team-3":[16963236,822235],"best-team":[17785471,869334],"best-hunt":[18654805,129894],"best-solo":[18784699,263027]},script:"./game.js?v=4db5ac5fa6c87c"};var t=r=>document.getElementById(r),y=t("bootStatus"),l=t("bootPercent"),f=t("bootBar");function s(r){f.value=r,l.textContent=r+"%"}async function w(){if(!("DecompressionStream"in window))throw new Error("\u6D4F\u89C8\u5668\u7248\u672C\u8FC7\u65E7\uFF0C\u8BF7\u66F4\u65B0\u540E\u91CD\u8BD5");let r=await fetch(a.url);if(!r.ok||!r.body)throw new Error("\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC");let d=0,m=r.body.pipeThrough(new TransformStream({transform(o,e){d+=o.length,s(Math.min(96,Math.floor(d*96/a.size))),e.enqueue(o)}})).pipeThrough(new DecompressionStream("gzip")),_=await new Response(m).arrayBuffer();if(_.byteLength!==a.raw)throw new Error("\u6E38\u620F\u8D44\u6E90\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u5237\u65B0\u9875\u9762");y.textContent="\u6B63\u5728\u88C5\u914D\u8D5B\u8F66",s(98);let u=new TextDecoder,i={};for(let[o,e]of Object.entries(a.table))Array.isArray(e)?i[o]=JSON.parse(u.decode(new Uint8Array(_,...e))):i[o]=Object.fromEntries(Object.entries(e).map(([C,[A,h]])=>[C,new Int16Array(_,A,h/2)]));globalThis.riftData=i;let n=document.createElement("script");if(n.src=a.script,await new Promise((o,e)=>{n.onerror=()=>e(new Error("\u6E38\u620F\u7A0B\u5E8F\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u5237\u65B0\u9875\u9762")),n.onload=o,document.body.append(n)}),delete globalThis.riftData,!t("loading").hidden&&y.isConnected)throw new Error("\u542F\u52A8\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u7684\u786C\u4EF6\u52A0\u901F\u8BBE\u7F6E")}t("bootRetry").onclick=()=>location.reload();w().catch(r=>{y.textContent=r.message.startsWith("\u6D4F\u89C8\u5668")||r.message.startsWith("\u542F\u52A8")?r.message:"\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5",l.hidden=f.hidden=!0,t("bootRetry").hidden=!1});var b=t("copyLink"),c;b.onclick=async()=>{let r=new URL("./",location.href).href;try{await navigator.clipboard.writeText(r),b.textContent="\u5DF2\u590D\u5236",clearTimeout(c),c=setTimeout(()=>b.textContent="\u590D\u5236\u94FE\u63A5",1800)}catch{window.prompt("\u590D\u5236\u6E38\u620F\u94FE\u63A5",r)}};})();
+<script>(()=>{var a={url:"./riders.bin?v=a911283c6973bd",size:5606321,raw:19047726,table:{far:{Rubber_rear:[0,46872],Carbon_rear:[46872,22284],Titanium_rear:[69156,22608],Arc_rear:[91764,13248],Core_rear:[105012,720],Alloy_rear:[105732,12204],Groove_rear:[117936,5616],Livery_rear:[123552,720],Rubber_front:[124272,34200],Carbon_front:[158472,19944],Titanium_front:[178416,27648],Arc_front:[206064,4608],Core_front:[210672,1008],Alloy_front:[211680,8352],Groove_front:[220032,5688],Livery_front:[225720,288],Carbon_body:[226008,124272],Ceramic_body:[350280,87336],Leather_body:[437616,72e3],Livery_body:[509616,41364],Glass_body:[550980,6912],Alloy_body:[557892,2376],Arc_body:[560268,2880],Titanium_body:[563148,14256],Beam_body:[577404,360],Tail_body:[577764,1152],Core_body:[578916,432],Visor_body:[579348,6696],Groove_body:[586044,7992]},mid:{Rubber_rear:[594036,176256],Carbon_rear:[770292,48960],Titanium_rear:[819252,39312],Arc_rear:[858564,35424],Core_rear:[893988,8064],Alloy_rear:[902052,39024],Groove_rear:[941076,22824],Livery_rear:[963900,6264],Rubber_front:[970164,130176],Carbon_front:[1100340,61452],Titanium_front:[1161792,79776],Arc_front:[1241568,48096],Core_front:[1289664,22896],Alloy_front:[1312560,56088],Groove_front:[1368648,19080],Livery_front:[1387728,4320],Carbon_body:[1392048,344196],Ceramic_body:[1736244,210348],Leather_body:[1946592,192060],Livery_body:[2138652,103644],Glass_body:[2242296,11592],Alloy_body:[2253888,3888],Arc_body:[2257776,9792],Titanium_body:[2267568,49644],Beam_body:[2317212,1152],Tail_body:[2318364,1584],Core_body:[2319948,1224],Visor_body:[2321172,26136],Groove_body:[2347308,21672]},road:{Rubber_rear:[2368980,436536],Carbon_rear:[2805516,114912],Titanium_rear:[2920428,125712],Arc_rear:[3046140,72864],Core_rear:[3119004,46800],Alloy_rear:[3165804,150912],Groove_rear:[3316716,86400],Livery_rear:[3403116,25632],Rubber_front:[3428748,406512],Carbon_front:[3835260,108e3],Titanium_front:[3943260,121248],Arc_front:[4064508,70560],Core_front:[4135068,71424],Alloy_front:[4206492,143568],Groove_front:[4350060,80280],Livery_front:[4430340,16272],Carbon_body:[4446612,870948],Ceramic_body:[5317560,520416],Leather_body:[5837976,416880],Livery_body:[6254856,276588],Glass_body:[6531444,21240],Alloy_body:[6552684,12960],Arc_body:[6565644,45396],Titanium_body:[6611040,197820],Beam_body:[6808860,3096],Tail_body:[6811956,5976],Core_body:[6817932,2808],Visor_body:[6820740,93024],Groove_body:[6913764,51984]},strix:{Rubber_rear:[6965748,539136],Carbon_rear:[7504884,155232],Titanium_rear:[7660116,182736],Arc_rear:[7842852,78336],Core_rear:[7921188,97920],Alloy_rear:[8019108,204480],Groove_rear:[8223588,425088],Livery_rear:[8648676,41472],Rubber_front:[8690148,539136],Carbon_front:[9229284,155232],Titanium_front:[9384516,182736],Arc_front:[9567252,78336],Core_front:[9645588,97920],Alloy_front:[9743508,204480],Groove_front:[9947988,425088],Livery_front:[10373076,41472],Carbon_body:[10414548,2297664],Ceramic_body:[12712212,1215648],Leather_body:[13927860,625968],Livery_body:[14553828,1153440],Glass_body:[15707268,74304],Alloy_body:[15781572,44928],Arc_body:[15826500,157248],Titanium_body:[15983748,713808],Beam_body:[16697556,5184],Tail_body:[16702740,11952],Core_body:[16714692,9792],Visor_body:[16724484,115200],Groove_body:[16839684,123552]},"team-3":[16963236,822235],"best-team":[17785471,869334],"best-hunt":[18654805,129894],"best-solo":[18784699,263027]},script:"./game.js?v=643bddb7ac5c9b"};function k(e){return/^zh(?:$|[-_])/i.test(e)?"zh-CN":"en"}var u=typeof document>"u"?"zh-CN":k(navigator.language||navigator.languages?.[0]||"en"),m=u==="zh-CN",t=(e,i)=>m?e:i;var b={\u62D6\u52A8\u65CB\u8F6C\u8F66\u8EAB:"Drag to rotate the bike",\u5149\u5899\u751F\u5B58:"Light Wall Survival",\u89C2\u6218\u4E0E\u56DE\u653E:"Watch & Replays",\u5173\u95ED:"Close","\u5168\u573A\u7531 AI \u9A7E\u9A76":"All riders are AI-controlled",\u968F\u65F6\u63A5\u624B\u81EA\u5DF1\u7684\u8D5B\u8F66:"Take over while your rider is in play",\u5F00\u5C40\u89C2\u6218:"Spectate",\u8F66\u961F\u6218:"Team Battle",\u5355\u8F66\u7A81\u56F4:"Breakout",\u81EA\u7531\u751F\u5B58:"Free-for-All",\u8FDB\u5165\u7ADE\u6280\u573A:"Enter Arena",\u56DE\u8F66:"ENTER",\u7CBE\u5F69\u56DE\u653E:"Highlights",\u7ECF\u5178\u56DE\u653E:"Classic replay",\u7A7A\u4E2D\u622A\u51FB:"Air intercept",\u53EF\u63A5\u7BA1\u89C2\u6218:"Watch & Take Over",\u9A7E\u9A76\u6307\u5357:"Rider Guide",\u5207\u6362\u8D5B\u5236:"Change mode",\u8F66\u8EAB\u6D82\u88C5:"Paint",\u62D6\u52A8\u65CB\u8F6C:"DRAG TO ROTATE","\u753B\u8D28 G":"Quality G",\u753B\u8D28:"Quality",\u81EA\u52A8:"Auto",\u58F0\u97F3:"Sound","\u58F0\u97F3 M":"Sound M",\u5168\u5C4F:"Fullscreen","\u5168\u5C4F F":"Fullscreen F",\u6218\u672F\u663E\u793A:"Tactics",\u5207\u6362\u8F66\u624B:"Next rider","\u5207\u6362\u64AD\u653E\u901F\u5EA6 [Y]":"Playback speed [Y]",\u770B\u5939\u51FB:"Jump to pincer","\u6682\u505C Esc":"Pause Esc",\u5207\u6362\u89C6\u89D2:"Switch camera","\u5207\u6362\u89C6\u89D2 C":"Switch camera C","\u6218\u672F\u5730\u56FE Z":"Tactical map Z",\u6218\u672F\u5730\u56FE:"Map","\u6218\u672F\u4FEF\u89C6 X":"Overhead view X",\u6218\u672F\u4FEF\u89C6:"Overhead",\u51B2\u523A:"Boost",\u8F6C\u5411:"Steer",\u52A0\u901F:"Gas",\u5239\u8F66:"Brake",\u7A7A\u683C:"Space",\u817E\u8DC3:"Jump",\u89C6\u89D2:"Camera",\u5B8C\u5168\u51FB\u6BC1:"Destroyed","\u5DE6\u53F3\u6ED1\u52A8\u8F6C\u5411\uFF0C\u677E\u5F00\u56DE\u6B63":"Slide left or right to steer. Release to center.",\u672C\u5C40\u5149\u5899\u56DE\u653E:"Wall replay","\u56DE\u8F66 \u21B5":"ENTER \u21B5",\u91CD\u65B0\u5F00\u59CB:"Restart",\u8FD4\u56DE\u8F66\u5E93:"Garage","\u6218\u672F\u3001\u5149\u5899\u56DE\u653E\u4E0E\u8DEF\u7EBF\u56FE":"Tactics, wall replay and tracks","\u5173\u95ED\u3000ESC":"Close ESC",\u5168\u573A\u8F66\u624B\u4E0E\u8F68\u8FF9:"Riders and tracks","\u5207\u6362\u8F66\u961F\u6A21\u5F0F Q":"Cycle squad mode Q",\u8F66\u624B:"Rider",\u67E5\u770B\u65F6\u95F4:"Replay time",\u5168\u7A0B\u8DEF\u7EBF:"Full tracks",\u89C2\u770B\u5168\u5C40:"Full match","\u8FD4\u56DE\u7ED3\u7B97\u3000ESC":"Results ESC",\u7CBE\u5F69\u7247\u6BB5:"Highlight clip",\u6682\u505C:"Pause",\u4ECE\u5934\u770B:"Restart",\u91CD\u70B9\u6162\u653E:"Slow highlights",\u518D\u6B21\u4FDD\u5B58:"Save again","\u5BFC\u51FA MP4":"Export MP4","RIFT\u3000 //\u3000 \u6B63\u5728\u88C5\u914D\u8D5B\u8F66":"RIFT  //  Assembling bikes",\u590D\u5236\u94FE\u63A5:"Copy link",\u6B63\u5728\u52A0\u8F7D\u7ADE\u6280\u573A:"Loading arena",\u91CD\u65B0\u52A0\u8F7D:"Retry","\u8BF7\u5F00\u542F JavaScript \u540E\u5237\u65B0\u9875\u9762\u3002":"Enable JavaScript and reload."};function p(){if(document.documentElement.lang=u,m)return;document.title=document.title.replace("\u5149\u5899\u751F\u5B58","Light Wall Survival");for(let r of document.querySelectorAll('meta[name=description],meta[property="og:description"]'))r.content="Ride across three levels, jump light walls and coordinate with your squad. Play, spectate or watch highlights.";let e=document.querySelector('meta[property="og:title"]');e&&(e.content=document.title);let i=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(;i.nextNode();){let r=i.currentNode;if(r.parentElement.tagName==="SCRIPT")continue;let o=r.data.trim();Object.hasOwn(b,o)&&(r.data=r.data.replace(o,b[o]))}for(let r of document.querySelectorAll("[title],[aria-label]"))for(let o of["title","aria-label"]){let s=r.getAttribute(o);Object.hasOwn(b,s)&&r.setAttribute(o,b[s])}}p();var d=e=>document.getElementById(e),h=d("bootStatus"),g=d("bootPercent"),v=d("bootBar");function C(e){v.value=e,g.textContent=e+"%"}var n=class extends Error{};async function G(){if(!("DecompressionStream"in window))throw new n(t("\u6D4F\u89C8\u5668\u7248\u672C\u8FC7\u65E7\uFF0C\u8BF7\u66F4\u65B0\u540E\u91CD\u8BD5","Please update your browser and retry."));let e=await fetch(a.url);if(!e.ok||!e.body)throw new n(t("\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC","Check your connection and retry."));let i=0,r=e.body.pipeThrough(new TransformStream({transform(l,c){i+=l.length,C(Math.min(96,Math.floor(i*96/a.size))),c.enqueue(l)}})).pipeThrough(new DecompressionStream("gzip")),o=await new Response(r).arrayBuffer();if(o.byteLength!==a.raw)throw new n(t("\u6E38\u620F\u8D44\u6E90\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u5237\u65B0\u9875\u9762","Incomplete game data. Reload the page."));h.textContent=t("\u6B63\u5728\u88C5\u914D\u8D5B\u8F66","Assembling bikes"),C(98);let s=new TextDecoder,_={};for(let[l,c]of Object.entries(a.table))Array.isArray(c)?_[l]=JSON.parse(s.decode(new Uint8Array(o,...c))):_[l]=Object.fromEntries(Object.entries(c).map(([w,[T,R]])=>[w,new Int16Array(o,T,R/2)]));globalThis.riftData=_;let y=document.createElement("script");if(y.src=a.script,await new Promise((l,c)=>{y.onerror=()=>c(new n(t("\u6E38\u620F\u7A0B\u5E8F\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u5237\u65B0\u9875\u9762","Game failed to load. Reload the page."))),y.onload=l,document.body.append(y)}),delete globalThis.riftData,!d("loading").hidden&&h.isConnected)throw new n(t("\u542F\u52A8\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u7684\u786C\u4EF6\u52A0\u901F\u8BBE\u7F6E","Check hardware acceleration in your browser."))}d("bootRetry").onclick=()=>location.reload();G().catch(e=>{h.textContent=e instanceof n?e.message:t("\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5","Could not load. Check your connection and retry."),g.hidden=v.hidden=!0,d("bootRetry").hidden=!1});var f=d("copyLink"),A;f.onclick=async()=>{let e=new URL("./",location.href).href;try{await navigator.clipboard.writeText(e),f.lastElementChild.textContent=t("\u5DF2\u590D\u5236","Copied"),clearTimeout(A),A=setTimeout(()=>f.lastElementChild.textContent="",1800)}catch{window.prompt(t("\u590D\u5236\u6E38\u620F\u94FE\u63A5","Copy game link"),e)}};})();
 </script><!--The MIT License
 
 Copyright © 2010-2025 three.js authors
@@ -1921,4 +2287,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
---></body></html>
+--><script>
+if (location.origin === 'https://rt64m.github.io' &&
+    ['/RIFT/', '/RIFT/index.html'].includes(location.pathname) &&
+    !navigator.webdriver && window.top === window) {
+  const counter = document.createElement('script')
+  counter.async = true
+  counter.src = 'https://gc.zgo.at/count.js'
+  counter.setAttribute('data-goatcounter', 'https://rt64m.goatcounter.com/count')
+  counter.setAttribute('data-goatcounter-settings', '{"path":"/RIFT/","title":"RIFT","no_events":true}')
+  document.head.appendChild(counter)
+}
+</script></body></html>
