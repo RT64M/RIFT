@@ -25,7 +25,8 @@ Choose a mode in the garage and select **Enter Arena**. You play against AI ride
 | Change mode in the garage, start, open the Rider Guide | ← / →, Enter, H |
 | Steer, accelerate, brake | A / D, W, S or the arrow keys |
 | Jump, boost | Space, Shift |
-| Change camera, pause | C, Esc |
+| Switch between high chase and first person, pause | C, Esc |
+| Change graphics quality | G |
 | Cycle squad mode, open map, switch to overhead view | Q, Z, X |
 
 ## Work with your squad
@@ -42,13 +43,17 @@ Tap the minimap or switch to **Overhead** to engage autopilot. The display shows
 
 Open **Spectate** in the garage. Press O for an all-AI match or V to keep a seat. Press T to take control while your rider is still in play. Use Z for tactics, N to switch riders, and Y to change playback speed. In Breakout, the solo AI uses the highest difficulty.
 
-Open **Replays → Classic tactics** for five AI matches. The first entry, “APEX vs four,” shows the entire solo win in Polar Night #23. Press **C** to change cameras. Both Follow rider and First person stay with APEX throughout this match. In the other four clips, these cameras follow the rider being trapped.
+Open **Replays → Classic tactics** for six AI matches. Watch APEX escape in “APEX vs four,” then see the hunters close both the ground and air routes in “Four-rider air trap.” Press **C** to change cameras. Follow rider and First person stay with APEX in both matches. In the other four clips, they follow the rider being trapped.
+
+After a Breakout match, select **Hunter review** to see key moves and losses by rider. Select a move to watch it in slow motion. Press **Esc** to return to the list.
 
 After a match, press **H** for highlights or **L** for a route replay. Scrub the timeline to see which walls were active, or select **Tracks** to see every rider’s route. Browsers with H.264 encoding support can export MP4 clips locally.
 
 ## Browser support
 
 Use a modern browser with WebGL 2 and hardware acceleration enabled. The game uses Simplified Chinese when your preferred browser language is Chinese and English otherwise.
+
+Use the quality button in the garage or press **G** to cycle through **Auto**, **Fast** and **High**. Auto adjusts to the workload. If the game stutters in a turn or a crowd, Fast keeps the walls translucent and turns off close-up refraction and wall reflections. High shows more detailed reflections of nearby riders.
 
 The official site uses [GoatCounter](https://www.goatcounter.com/) for page views. Matches and video exports run on your device. The page includes the MIT licenses for [Three.js](https://threejs.org/) and [mp4-muxer](https://github.com/Vanilagy/mp4-muxer).
 
