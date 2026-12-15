@@ -40,9 +40,11 @@ Tap the minimap or switch to **Overhead** to engage autopilot. The display shows
 
 ## Watch and replay
 
-Open **Watch & Replays** in the garage. Select **Spectate** (O) for an all-AI match or **Watch & Take Over** (V) to keep a seat. Press T to take control while your rider is still in play. Use Z for tactics, N to switch riders, and Y to change playback speed.
+Open **Spectate** in the garage. Press O for an all-AI match or V to keep a seat. Press T to take control while your rider is still in play. Use Z for tactics, N to switch riders, and Y to change playback speed. In Breakout, the solo AI uses the highest difficulty.
 
-After a match, press **H** for highlights or **L** for a wall replay. Scrub the timeline to see which walls were active, or select **Full tracks** to see every rider’s route. Browsers with H.264 encoding support can export MP4 clips locally.
+Open **Replays → Classic tactics** for five AI matches. The first entry, “APEX vs four,” shows the entire solo win in Polar Night #23. Press **C** to change cameras. Both Follow rider and First person stay with APEX throughout this match. In the other four clips, these cameras follow the rider being trapped.
+
+After a match, press **H** for highlights or **L** for a route replay. Scrub the timeline to see which walls were active, or select **Tracks** to see every rider’s route. Browsers with H.264 encoding support can export MP4 clips locally.
 
 ## Browser support
 
