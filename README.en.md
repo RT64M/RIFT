@@ -14,7 +14,11 @@ Choose a mode in the garage and select **Enter Arena**. You play against AI ride
 | --- | --- | --- |
 | Team Battle | Four teams of four. Coordinate with your squad to be the last team standing. | [Pincer and air intercept](https://rt64m.github.io/RIFT/#highlights=team) |
 | Breakout | Ride alone against four hunters and escape the trap. | [Double air intercept](https://rt64m.github.io/RIFT/#highlights=hunt) |
-| Free-for-All | Outlast eleven other riders. | [The winning streak](https://rt64m.github.io/RIFT/#highlights=solo) |
+| Free-for-All | Rack up KOs against 11 AI riders in a continuous match. | [Classic replay · The winning streak](https://rt64m.github.io/RIFT/#highlights=solo) |
+
+In **Free-for-All**, you and every AI rider **respawn automatically after three seconds**. No click is needed. Hold a direction or the throttle during the countdown to take control immediately, or let the bike cruise on its own. The clock keeps running and your KOs carry over. Press **Esc** or tap Pause to replay the last 60 seconds or return to the garage.
+
+Each mode remembers the difficulty you selected in the garage. Normal, Elite and Ace change the lineup and how opponents make decisions. The same riding rules apply to everyone.
 
 ## Ride
 

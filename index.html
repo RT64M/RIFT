@@ -3,7 +3,7 @@
 <meta name="description" content="在三张地图上跃过光墙、与 AI 队友协同封锁，或独自突围。打开即玩，支持观战和精彩回放。">
 <link rel="icon" type="image/svg+xml" href="./rift.svg">
 <link rel="canonical" href="https://rt64m.github.io/RIFT/">
-<link rel="preload" as="script" href="./game.js?v=f71b1339db4de6">
+<link rel="preload" as="script" href="./game.js?v=e33f75974f0b76">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RIFT · 光墙生存">
 <meta property="og:description" content="在三张地图上跃过光墙、与 AI 队友协同封锁，或独自突围。打开即玩，支持观战和精彩回放。">
@@ -982,6 +982,51 @@ body {
 #hud,
 #garage {
   -webkit-touch-callout: none;
+}
+/* Leave the steering pad and pedals active while the next run counts down. */
+#hud.returning :is(#dash, #hint, #ticker, #moment, #sign, #recovery, #airHUD) {
+  display: none;
+}
+#respawn {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  width: min(94vw, 29rem);
+  text-align: center;
+  padding: 1.05em 0;
+  background: linear-gradient(90deg, transparent, #030c19ed 23% 77%, transparent);
+  font-size: clamp(12px, min(2.15vh, 3.2vw), 20px);
+}
+#respawnReason {
+  color: #ff9970;
+  font-size: .92em;
+  letter-spacing: .08em;
+}
+#respawnText {
+  display: block;
+  font-size: 1.85em;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+  margin: .17em 0 .36em;
+}
+#respawn .rail {
+  width: 56%;
+  margin: 0 auto;
+  background: #5da3bf4d;
+  transform: skewX(-30deg);
+}
+#respawnProgress {
+  height: 3px;
+  background: #abffff;
+  box-shadow: 0 0 9px #0ae5fa;
+  transform-origin: left center;
+}
+@media (max-width: 760px), (max-height: 480px) {
+  #hud.returning #mapbox {
+    visibility: hidden;
+  }
 }
 /* Keep the return button reachable without scrolling through the full guide. */
 #layer[data-screen='guide'] .sheet {
@@ -2624,11 +2669,11 @@ body {
 #challenges .choice:hover {
   background: #fff1;
 }
-.rankTabs {
+.rankTabs, .scoreLevels {
   display: flex;
   margin: 0.6em 0;
 }
-.rankTabs button {
+.rankTabs button, .scoreLevels button {
   flex: 1;
   font-weight: 700;
   font-size: 0.84em;
@@ -2827,6 +2872,67 @@ body {
   }
 }
 
+#difficulty {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0.82rem 0 0.48rem;
+  font-size: clamp(12px, 0.86rem, 18px);
+  font-weight: 700;
+}
+#difficulty span {
+  color: #b6c4d6;
+  margin-right: 0.52em;
+}
+#opposition {
+  color: #c3d3e6;
+  font-size: clamp(12px, 0.81rem, 17px);
+  line-height: 1.45;
+  margin-bottom: 0.38rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-aspect-ratio: 7/6) {
+  #opposition { text-align: center; }
+}
+@media (min-aspect-ratio: 7/6) and (max-height: 520px) {
+  #opposition { font-size: 11px; margin: 0; }
+}
+#difficulty button {
+  flex: 1;
+  min-height: max(36px, 2.45rem);
+  border-radius: 0.45em;
+  background: #101f33a6;
+  border: 1px solid #bddeff30;
+  color: #cbd9ea;
+}
+#difficulty button:hover {
+  border-color: #9af4e5a6;
+}
+#difficulty [aria-pressed='true'] {
+  color: #9dffef;
+  background: #4becd220;
+  border-color: #73f5dfb3;
+}
+@media (max-aspect-ratio: 7/6) {
+  #difficulty {
+    margin: 1.4vh 0 0.6vh;
+    font-size: clamp(13px, 3.5vw, 17px);
+  }
+  #difficulty button {
+    min-height: 42px;
+  }
+}
+@media (min-aspect-ratio: 7/6) and (max-height: 700px) {
+  #launch { margin-top: 1vh; }
+  #difficulty { margin: 0.6vh 0 0.25vh; }
+  #difficulty button { min-height: 32px; }
+}
+@media (min-aspect-ratio: 7/6) and (max-height: 410px) {
+  #sub { display: none; }
+  #difficulty { font-size: 11px; }
+  #difficulty span { margin-right: 0; }
+}
+
 </style></head>
 <body>
 <canvas id="world"></canvas>
@@ -2845,6 +2951,8 @@ body {
 <div id="launch">
 <div id="formats" role="group" aria-label="切换赛制"><button id="squad">车队战</button><button id="hunt">单车突围</button><button id="solo">自由生存</button></div>
 <p id="info" aria-live="polite"></p>
+<div id="difficulty" role="group" aria-label="难度"><span>难度</span></div>
+<p id="opposition" aria-live="polite"></p>
 <nav id="playOptions">
 <button id="arenaChoice" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15M16 6v15"/></svg><span id="arenaName"></span><svg class="down" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
 <button id="spectate" aria-haspopup="dialog" aria-controls="broadcast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>观战</button>
@@ -2888,6 +2996,11 @@ body {
 <div id="hint"><span><kbd>A</kbd><kbd>D</kbd> 转向</span><span><kbd>W</kbd> 加速</span><span><kbd>S</kbd> 刹车</span><span><kbd>Shift</kbd> 冲刺</span><span id="jumpKey"><kbd>空格</kbd> 腾跃</span><span><kbd>C</kbd> 视角</span></div>
 <div id="moment" role="status" hidden><span id="momentText"></span></div><div id="sign" hidden></div><div id="count"></div><div id="note"></div><div id="ticker"></div>
 <div id="destroyed" role="status" hidden>完全击毁</div>
+<div id="respawn" role="status" aria-atomic="true" hidden>
+  <div id="respawnReason"></div>
+  <strong id="respawnText"></strong>
+  <div class="rail" aria-hidden="true"><div id="respawnProgress"></div></div>
+</div>
 <div id="touch">
 <div id="steer" role="slider" tabindex="0" aria-label="左右滑动转向，松开回正" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
@@ -2929,7 +3042,7 @@ body {
 <path fill-rule="evenodd" d="M0 0H107L123 14V47L108 63H91L121 100H76L45 61H37V100H0V44H82L87 39V29L82 25H0Z"/>
 <path d="M135 0H172V100H135ZM185 0H289V25H185ZM185 35H277V60H222V100H185ZM299 0H394V26H365V100H328V26H299Z"/>
 <path fill="#ff5425" d="M0 0H37V25H0Z"/></g></svg><div class="bootLine"><span id="bootStatus" role="status">正在加载竞技场</span><strong id="bootPercent">0%</strong></div><progress id="bootBar" max="100" value="0"></progress><button id="bootRetry" hidden>重新加载</button><noscript>请开启 JavaScript 后刷新页面。</noscript></div></div>
-<script>(()=>{var a={url:"./riders.bin?v=1fb96120920702",size:4167775,raw:9739041,table:{far:{Rubber_rear:[0,36014],Carbon_rear:[36014,14168],Titanium_rear:[50182,16154],Arc_rear:[66336,10490],Core_rear:[76826,842],Alloy_rear:[77668,9488],Groove_rear:[87156,6122],Livery_rear:[93278,746],Rubber_front:[94024,27638],Carbon_front:[121662,12590],Titanium_front:[134252,19658],Arc_front:[153910,4226],Core_front:[158136,1034],Alloy_front:[159170,6890],Groove_front:[166060,5942],Livery_front:[172002,338],Carbon_body:[172340,85550],Ceramic_body:[257890,55358],Leather_body:[313248,46358],Livery_body:[359606,29732],Glass_body:[389338,3890],Alloy_body:[393228,1682],Arc_body:[394910,2810],Titanium_body:[397720,11210],Beam_body:[408930,338],Tail_body:[409268,938],Core_body:[410206,410],Visor_body:[410616,5714],Groove_body:[416330,4730]},mid:{Rubber_rear:[421060,100430],Carbon_rear:[521490,23990],Titanium_rear:[545480,27722],Arc_rear:[573202,18770],Core_rear:[591972,6626],Alloy_rear:[598598,27170],Groove_rear:[625768,22910],Livery_rear:[648678,4658],Rubber_front:[653336,85334],Carbon_front:[738670,28808],Titanium_front:[767478,38234],Arc_front:[805712,20714],Core_front:[826426,11594],Alloy_front:[838020,27662],Groove_front:[865682,19406],Livery_front:[885088,3818],Carbon_body:[888906,203384],Ceramic_body:[1092290,122324],Leather_body:[1214614,95564],Livery_body:[1310178,65648],Glass_body:[1375826,5594],Alloy_body:[1381420,2354],Arc_body:[1383774,8594],Titanium_body:[1392368,37280],Beam_body:[1429648,638],Tail_body:[1430286,1394],Core_body:[1431680,1010],Visor_body:[1432690,18542],Groove_body:[1451232,11906]},road:{Rubber_rear:[1463138,162614],Carbon_rear:[1625752,40178],Titanium_rear:[1665930,57626],Arc_rear:[1723556,25202],Core_rear:[1748758,21722],Alloy_rear:[1770480,85106],Groove_rear:[1855586,66830],Livery_rear:[1922416,12338],Rubber_front:[1934754,157610],Carbon_front:[2092364,39026],Titanium_front:[2131390,56018],Arc_front:[2187408,24818],Core_front:[2212226,46850],Alloy_front:[2259076,77522],Groove_front:[2336598,59930],Livery_front:[2396528,10442],Carbon_body:[2406970,402896],Ceramic_body:[2809866,228482],Leather_body:[3038348,163970],Livery_body:[3202318,153140],Glass_body:[3355458,9866],Alloy_body:[3365324,8762],Arc_body:[3374086,29588],Titanium_body:[3403674,112220],Beam_body:[3515894,1394],Tail_body:[3517288,3146],Core_body:[3520434,2054],Visor_body:[3522488,34118],Groove_body:[3556606,26006]},strix:{Rubber_rear:[3582612,179714],Carbon_rear:[3762326,46898],Titanium_rear:[3809224,99002],Arc_rear:[3908226,26114],Core_rear:[3934340,56258],Alloy_rear:[3990598,115586],Groove_rear:[4106184,167618],Livery_rear:[4273802,24194],Rubber_front:[4297996,179714],Carbon_front:[4477710,46898],Titanium_front:[4524608,99002],Arc_front:[4623610,26114],Core_front:[4649724,56258],Alloy_front:[4705982,115586],Groove_front:[4821568,167618],Livery_front:[4989186,24194],Carbon_body:[5013380,869366],Ceramic_body:[5882746,405554],Leather_body:[6288300,209234],Livery_body:[6497534,389234],Glass_body:[6886768,24794],Alloy_body:[6911562,20594],Arc_body:[6932156,55250],Titanium_body:[6987406,283598],Beam_body:[7271004,1826],Tail_body:[7272830,4202],Core_body:[7277032,3794],Visor_body:[7280826,38426],Groove_body:[7319252,50762]},distant:{Rubber_rear:[7370014,6470],Carbon_rear:[7376484,4538],Titanium_rear:[7381022,2234],Arc_rear:[7383256,506],Core_rear:[7383762,170],Alloy_rear:[7383932,890],Groove_rear:[7384822,1202],Livery_rear:[7386024,170],Rubber_front:[7386194,6314],Carbon_front:[7392508,9572],Titanium_front:[7402080,1880],Arc_front:[7403960,530],Alloy_front:[7404490,1256],Groove_front:[7405746,758],Carbon_body:[7406504,26564],Ceramic_body:[7433068,21032],Leather_body:[7454100,12620],Livery_body:[7466720,9176],Glass_body:[7475896,1322],Alloy_body:[7477218,338],Arc_body:[7477556,854],Titanium_body:[7478410,2870],Beam_body:[7481280,458],Tail_body:[7481738,338],Core_body:[7482076,170],Visor_body:[7482246,986],Groove_body:[7483232,1706]},"team-3":[7484938,822235],"best-team":[8307173,869334],"best-hunt":[9176507,129894],"best-solo":[9306401,263027],"reel-tapes":[9569428,169613]},script:"./game.js?v=f71b1339db4de6"};function G(e){return/^zh(?:$|[-_])/i.test(e)?"zh-CN":"en"}var m=typeof document>"u"?"zh-CN":G(navigator.language||navigator.languages?.[0]||"en"),u=m==="zh-CN",t=(e,i)=>u?e:i;var _={\u62D6\u52A8\u65CB\u8F6C\u8F66\u8EAB:"Drag to rotate the bike",\u5149\u5899\u751F\u5B58:"Light Wall Survival",\u89C2\u6218:"Spectate",\u56DE\u653E:"Replays",\u7ECF\u5178\u6218\u672F:"Classic tactics","\u5168\u90E8\u9009\u81EA\u6B63\u5E38\u53D1\u8F66\u7684 AI \u5BF9\u5C40\u3002\u6253\u5F00\u7247\u6BB5\u53EF\u4ECE\u53D1\u8F66\u5F00\u59CB\u89C2\u6218\u3002":"All clips come from standard AI matches. Open a clip to watch from the start.",\u5173\u95ED:"Close","\u5168\u573A\u7531 AI \u9A7E\u9A76":"All riders are AI-controlled",\u968F\u65F6\u63A5\u624B\u81EA\u5DF1\u7684\u8D5B\u8F66:"Take over while your rider is in play",\u5F00\u5C40\u89C2\u6218:"Spectate",\u751F\u5B58\u699C:"Scores",\u8F66\u961F\u6218:"Team Battle",\u5355\u8F66\u7A81\u56F4:"Breakout",\u81EA\u7531\u751F\u5B58:"Free-for-All",\u8FDB\u5165\u7ADE\u6280\u573A:"Enter Arena",\u56DE\u8F66:"ENTER",\u7CBE\u5F69\u56DE\u653E:"Highlights",\u7ECF\u5178\u56DE\u653E:"Classic replay",\u7A7A\u4E2D\u622A\u51FB:"Air intercept",\u53EF\u63A5\u7BA1\u89C2\u6218:"Watch & Take Over",\u9A7E\u9A76\u6307\u5357:"Rider Guide",\u5207\u6362\u8D5B\u5236:"Change mode",\u8F66\u8EAB\u6D82\u88C5:"Paint",\u62D6\u52A8\u65CB\u8F6C:"DRAG TO ROTATE","\u753B\u8D28 G":"Quality G",\u753B\u8D28:"Quality",\u81EA\u52A8:"Auto",\u58F0\u97F3:"Sound","\u58F0\u97F3 M":"Sound M",\u5168\u5C4F:"Fullscreen","\u5168\u5C4F F":"Fullscreen F",\u6218\u672F\u663E\u793A:"Tactics",\u5207\u6362\u8F66\u624B:"Next rider","\u5207\u6362\u64AD\u653E\u901F\u5EA6 [Y]":"Playback speed [Y]",\u770B\u5939\u51FB:"Jump to pincer","\u6682\u505C Esc":"Pause Esc",\u5207\u6362\u89C6\u89D2:"Switch camera","\u5207\u6362\u89C6\u89D2 C":"Switch camera C","\u6218\u672F\u5730\u56FE Z":"Tactical map Z",\u6218\u672F\u5730\u56FE:"Map","\u6218\u672F\u4FEF\u89C6 X":"Overhead view X",\u6218\u672F\u4FEF\u89C6:"Overhead",\u51B2\u523A:"Boost",\u8F6C\u5411:"Steer",\u52A0\u901F:"Gas",\u5239\u8F66:"Brake",\u7A7A\u683C:"Space",\u817E\u8DC3:"Jump",\u89C6\u89D2:"Camera",\u5B8C\u5168\u51FB\u6BC1:"Destroyed","\u5DE6\u53F3\u6ED1\u52A8\u8F6C\u5411\uFF0C\u677E\u5F00\u56DE\u6B63":"Slide left or right to steer. Release to center.",\u8DEF\u7EBF\u56DE\u653E:"Route replay","\u56DE\u8F66 \u21B5":"ENTER \u21B5",\u91CD\u65B0\u5F00\u59CB:"Restart",\u8FD4\u56DE\u8F66\u5E93:"Garage",\u6218\u672F\u4E0E\u8DEF\u7EBF\u56DE\u653E:"Tactics and route replay","\u5173\u95ED\u3000ESC":"Close ESC",\u5168\u573A\u8F66\u624B\u4E0E\u8F68\u8FF9:"Riders and tracks","\u5207\u6362\u8F66\u961F\u6A21\u5F0F Q":"Cycle squad mode Q",\u8F66\u624B:"Rider",\u67E5\u770B\u65F6\u95F4:"Replay time",\u8DEF\u7EBF\u7C7B\u578B:"Route type",\u884C\u9A76\u8DEF\u7EBF:"Tracks",\u5149\u5899\u8DEF\u7EBF:"Light walls",\u56DE\u653E\u89C6\u89D2:"Replay camera",\u5BFC\u64AD:"Director",\u4E3B\u89D2\u8DDF\u8F66:"Follow rider",\u7B2C\u4E00\u4EBA\u79F0:"First person",\u4FEF\u89C6:"Overhead",\u89C2\u770B\u5168\u5C40:"Full match","\u8FD4\u56DE\u7ED3\u7B97\u3000ESC":"Results ESC",\u7CBE\u5F69\u7247\u6BB5:"Highlight clip",\u6682\u505C:"Pause",\u4ECE\u5934\u770B:"Restart",\u91CD\u70B9\u6162\u653E:"Slow highlights",\u518D\u6B21\u4FDD\u5B58:"Save again","\u5BFC\u51FA MP4":"Export MP4","RIFT\u3000 //\u3000 \u6B63\u5728\u88C5\u914D\u8D5B\u8F66":"RIFT  //  Assembling bikes",\u590D\u5236\u94FE\u63A5:"Copy link",\u6B63\u5728\u52A0\u8F7D\u7ADE\u6280\u573A:"Loading arena",\u91CD\u65B0\u52A0\u8F7D:"Retry","\u8BF7\u5F00\u542F JavaScript \u540E\u5237\u65B0\u9875\u9762\u3002":"Enable JavaScript and reload."};function p(){if(document.documentElement.lang=m,u)return;document.title=document.title.replace("\u5149\u5899\u751F\u5B58","Light Wall Survival");for(let r of document.querySelectorAll('meta[name=description],meta[property="og:description"]'))r.content="Ride across three levels, jump light walls and coordinate with your squad. Play, spectate or watch highlights.";let e=document.querySelector('meta[property="og:title"]');e&&(e.content=document.title);let i=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(;i.nextNode();){let r=i.currentNode;if(r.parentElement.tagName==="SCRIPT")continue;let o=r.data.trim();Object.hasOwn(_,o)&&(r.data=r.data.replace(o,_[o]))}for(let r of document.querySelectorAll("[title],[aria-label]"))for(let o of["title","aria-label"]){let s=r.getAttribute(o);Object.hasOwn(_,s)&&r.setAttribute(o,_[s])}}p();var d=e=>document.getElementById(e),h=d("bootStatus"),v=d("bootPercent"),g=d("bootBar");function C(e){g.value=e,v.textContent=e+"%"}var n=class extends Error{};async function L(){if(!("DecompressionStream"in window))throw new n(t("\u6D4F\u89C8\u5668\u7248\u672C\u8FC7\u65E7\uFF0C\u8BF7\u66F4\u65B0\u540E\u91CD\u8BD5","Please update your browser and retry."));let e=await fetch(a.url);if(!e.ok||!e.body)throw new n(t("\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC","Check your connection and retry."));let i=0,r=e.body.pipeThrough(new TransformStream({transform(l,c){i+=l.length,C(Math.min(96,Math.floor(i*96/a.size))),c.enqueue(l)}})).pipeThrough(new DecompressionStream("gzip")),o=await new Response(r).arrayBuffer();if(o.byteLength!==a.raw)throw new n(t("\u6E38\u620F\u8D44\u6E90\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u5237\u65B0\u9875\u9762","Incomplete game data. Reload the page."));h.textContent=t("\u6B63\u5728\u88C5\u914D\u8D5B\u8F66","Assembling bikes"),C(98);let s=new TextDecoder,b={};for(let[l,c]of Object.entries(a.table))Array.isArray(c)?b[l]=JSON.parse(s.decode(new Uint8Array(o,...c))):b[l]=Object.fromEntries(Object.entries(c).map(([T,[w,R]])=>[T,new Int16Array(o,w,R/2)]));globalThis.riftData=b;let y=document.createElement("script");if(y.src=a.script,await new Promise((l,c)=>{y.onerror=()=>c(new n(t("\u6E38\u620F\u7A0B\u5E8F\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u5237\u65B0\u9875\u9762","Game failed to load. Reload the page."))),y.onload=l,document.body.append(y)}),delete globalThis.riftData,!d("loading").hidden&&h.isConnected)throw new n(t("\u542F\u52A8\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u7684\u786C\u4EF6\u52A0\u901F\u8BBE\u7F6E","Check hardware acceleration in your browser."))}d("bootRetry").onclick=()=>location.reload();L().catch(e=>{h.textContent=e instanceof n?e.message:t("\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5","Could not load. Check your connection and retry."),v.hidden=g.hidden=!0,d("bootRetry").hidden=!1});var f=d("copyLink"),A;f.onclick=async()=>{let e=new URL("./",location.href).href;try{await navigator.clipboard.writeText(e),f.lastElementChild.textContent=t("\u5DF2\u590D\u5236","Copied"),clearTimeout(A),A=setTimeout(()=>f.lastElementChild.textContent="",1800)}catch{window.prompt(t("\u590D\u5236\u6E38\u620F\u94FE\u63A5","Copy game link"),e)}};})();
+<script>(()=>{var a={url:"./riders.bin?v=1fb96120920702",size:4167775,raw:9739041,table:{far:{Rubber_rear:[0,36014],Carbon_rear:[36014,14168],Titanium_rear:[50182,16154],Arc_rear:[66336,10490],Core_rear:[76826,842],Alloy_rear:[77668,9488],Groove_rear:[87156,6122],Livery_rear:[93278,746],Rubber_front:[94024,27638],Carbon_front:[121662,12590],Titanium_front:[134252,19658],Arc_front:[153910,4226],Core_front:[158136,1034],Alloy_front:[159170,6890],Groove_front:[166060,5942],Livery_front:[172002,338],Carbon_body:[172340,85550],Ceramic_body:[257890,55358],Leather_body:[313248,46358],Livery_body:[359606,29732],Glass_body:[389338,3890],Alloy_body:[393228,1682],Arc_body:[394910,2810],Titanium_body:[397720,11210],Beam_body:[408930,338],Tail_body:[409268,938],Core_body:[410206,410],Visor_body:[410616,5714],Groove_body:[416330,4730]},mid:{Rubber_rear:[421060,100430],Carbon_rear:[521490,23990],Titanium_rear:[545480,27722],Arc_rear:[573202,18770],Core_rear:[591972,6626],Alloy_rear:[598598,27170],Groove_rear:[625768,22910],Livery_rear:[648678,4658],Rubber_front:[653336,85334],Carbon_front:[738670,28808],Titanium_front:[767478,38234],Arc_front:[805712,20714],Core_front:[826426,11594],Alloy_front:[838020,27662],Groove_front:[865682,19406],Livery_front:[885088,3818],Carbon_body:[888906,203384],Ceramic_body:[1092290,122324],Leather_body:[1214614,95564],Livery_body:[1310178,65648],Glass_body:[1375826,5594],Alloy_body:[1381420,2354],Arc_body:[1383774,8594],Titanium_body:[1392368,37280],Beam_body:[1429648,638],Tail_body:[1430286,1394],Core_body:[1431680,1010],Visor_body:[1432690,18542],Groove_body:[1451232,11906]},road:{Rubber_rear:[1463138,162614],Carbon_rear:[1625752,40178],Titanium_rear:[1665930,57626],Arc_rear:[1723556,25202],Core_rear:[1748758,21722],Alloy_rear:[1770480,85106],Groove_rear:[1855586,66830],Livery_rear:[1922416,12338],Rubber_front:[1934754,157610],Carbon_front:[2092364,39026],Titanium_front:[2131390,56018],Arc_front:[2187408,24818],Core_front:[2212226,46850],Alloy_front:[2259076,77522],Groove_front:[2336598,59930],Livery_front:[2396528,10442],Carbon_body:[2406970,402896],Ceramic_body:[2809866,228482],Leather_body:[3038348,163970],Livery_body:[3202318,153140],Glass_body:[3355458,9866],Alloy_body:[3365324,8762],Arc_body:[3374086,29588],Titanium_body:[3403674,112220],Beam_body:[3515894,1394],Tail_body:[3517288,3146],Core_body:[3520434,2054],Visor_body:[3522488,34118],Groove_body:[3556606,26006]},strix:{Rubber_rear:[3582612,179714],Carbon_rear:[3762326,46898],Titanium_rear:[3809224,99002],Arc_rear:[3908226,26114],Core_rear:[3934340,56258],Alloy_rear:[3990598,115586],Groove_rear:[4106184,167618],Livery_rear:[4273802,24194],Rubber_front:[4297996,179714],Carbon_front:[4477710,46898],Titanium_front:[4524608,99002],Arc_front:[4623610,26114],Core_front:[4649724,56258],Alloy_front:[4705982,115586],Groove_front:[4821568,167618],Livery_front:[4989186,24194],Carbon_body:[5013380,869366],Ceramic_body:[5882746,405554],Leather_body:[6288300,209234],Livery_body:[6497534,389234],Glass_body:[6886768,24794],Alloy_body:[6911562,20594],Arc_body:[6932156,55250],Titanium_body:[6987406,283598],Beam_body:[7271004,1826],Tail_body:[7272830,4202],Core_body:[7277032,3794],Visor_body:[7280826,38426],Groove_body:[7319252,50762]},distant:{Rubber_rear:[7370014,6470],Carbon_rear:[7376484,4538],Titanium_rear:[7381022,2234],Arc_rear:[7383256,506],Core_rear:[7383762,170],Alloy_rear:[7383932,890],Groove_rear:[7384822,1202],Livery_rear:[7386024,170],Rubber_front:[7386194,6314],Carbon_front:[7392508,9572],Titanium_front:[7402080,1880],Arc_front:[7403960,530],Alloy_front:[7404490,1256],Groove_front:[7405746,758],Carbon_body:[7406504,26564],Ceramic_body:[7433068,21032],Leather_body:[7454100,12620],Livery_body:[7466720,9176],Glass_body:[7475896,1322],Alloy_body:[7477218,338],Arc_body:[7477556,854],Titanium_body:[7478410,2870],Beam_body:[7481280,458],Tail_body:[7481738,338],Core_body:[7482076,170],Visor_body:[7482246,986],Groove_body:[7483232,1706]},"team-3":[7484938,822235],"best-team":[8307173,869334],"best-hunt":[9176507,129894],"best-solo":[9306401,263027],"reel-tapes":[9569428,169613]},script:"./game.js?v=e33f75974f0b76"};function G(e){return/^zh(?:$|[-_])/i.test(e)?"zh-CN":"en"}var m=typeof document>"u"?"zh-CN":G(navigator.language||navigator.languages?.[0]||"en"),u=m==="zh-CN",t=(e,i)=>u?e:i;var _={\u62D6\u52A8\u65CB\u8F6C\u8F66\u8EAB:"Drag to rotate the bike",\u5149\u5899\u751F\u5B58:"Light Wall Survival",\u89C2\u6218:"Spectate",\u56DE\u653E:"Replays",\u7ECF\u5178\u6218\u672F:"Classic tactics","\u5168\u90E8\u9009\u81EA\u6B63\u5E38\u53D1\u8F66\u7684 AI \u5BF9\u5C40\u3002\u6253\u5F00\u7247\u6BB5\u53EF\u4ECE\u53D1\u8F66\u5F00\u59CB\u89C2\u6218\u3002":"All clips come from standard AI matches. Open a clip to watch from the start.",\u5173\u95ED:"Close","\u5168\u573A\u7531 AI \u9A7E\u9A76":"All riders are AI-controlled",\u968F\u65F6\u63A5\u624B\u81EA\u5DF1\u7684\u8D5B\u8F66:"Take over while your rider is in play",\u5F00\u5C40\u89C2\u6218:"Spectate",\u751F\u5B58\u699C:"Scores",\u8F66\u961F\u6218:"Team Battle",\u5355\u8F66\u7A81\u56F4:"Breakout",\u81EA\u7531\u751F\u5B58:"Free-for-All",\u8FDB\u5165\u7ADE\u6280\u573A:"Enter Arena",\u56DE\u8F66:"ENTER",\u7CBE\u5F69\u56DE\u653E:"Highlights",\u7ECF\u5178\u56DE\u653E:"Classic replay",\u7A7A\u4E2D\u622A\u51FB:"Air intercept",\u53EF\u63A5\u7BA1\u89C2\u6218:"Watch & Take Over",\u9A7E\u9A76\u6307\u5357:"Rider Guide",\u5207\u6362\u8D5B\u5236:"Change mode",\u96BE\u5EA6:"Difficulty",\u8F66\u8EAB\u6D82\u88C5:"Paint",\u62D6\u52A8\u65CB\u8F6C:"DRAG TO ROTATE","\u753B\u8D28 G":"Quality G",\u753B\u8D28:"Quality",\u81EA\u52A8:"Auto",\u58F0\u97F3:"Sound","\u58F0\u97F3 M":"Sound M",\u5168\u5C4F:"Fullscreen","\u5168\u5C4F F":"Fullscreen F",\u6218\u672F\u663E\u793A:"Tactics",\u5207\u6362\u8F66\u624B:"Next rider","\u5207\u6362\u64AD\u653E\u901F\u5EA6 [Y]":"Playback speed [Y]",\u770B\u5939\u51FB:"Jump to pincer","\u6682\u505C Esc":"Pause Esc",\u5207\u6362\u89C6\u89D2:"Switch camera","\u5207\u6362\u89C6\u89D2 C":"Switch camera C","\u6218\u672F\u5730\u56FE Z":"Tactical map Z",\u6218\u672F\u5730\u56FE:"Map","\u6218\u672F\u4FEF\u89C6 X":"Overhead view X",\u6218\u672F\u4FEF\u89C6:"Overhead",\u51B2\u523A:"Boost",\u8F6C\u5411:"Steer",\u52A0\u901F:"Gas",\u5239\u8F66:"Brake",\u7A7A\u683C:"Space",\u817E\u8DC3:"Jump",\u89C6\u89D2:"Camera",\u5B8C\u5168\u51FB\u6BC1:"Destroyed","\u5DE6\u53F3\u6ED1\u52A8\u8F6C\u5411\uFF0C\u677E\u5F00\u56DE\u6B63":"Slide left or right to steer. Release to center.",\u8DEF\u7EBF\u56DE\u653E:"Route replay","\u56DE\u8F66 \u21B5":"ENTER \u21B5",\u91CD\u65B0\u5F00\u59CB:"Restart",\u8FD4\u56DE\u8F66\u5E93:"Garage",\u6218\u672F\u4E0E\u8DEF\u7EBF\u56DE\u653E:"Tactics and route replay","\u5173\u95ED\u3000ESC":"Close ESC",\u5168\u573A\u8F66\u624B\u4E0E\u8F68\u8FF9:"Riders and tracks","\u5207\u6362\u8F66\u961F\u6A21\u5F0F Q":"Cycle squad mode Q",\u8F66\u624B:"Rider",\u67E5\u770B\u65F6\u95F4:"Replay time",\u8DEF\u7EBF\u7C7B\u578B:"Route type",\u884C\u9A76\u8DEF\u7EBF:"Tracks",\u5149\u5899\u8DEF\u7EBF:"Light walls",\u56DE\u653E\u89C6\u89D2:"Replay camera",\u5BFC\u64AD:"Director",\u4E3B\u89D2\u8DDF\u8F66:"Follow rider",\u7B2C\u4E00\u4EBA\u79F0:"First person",\u4FEF\u89C6:"Overhead",\u89C2\u770B\u5168\u5C40:"Full match","\u8FD4\u56DE\u7ED3\u7B97\u3000ESC":"Results ESC",\u7CBE\u5F69\u7247\u6BB5:"Highlight clip",\u6682\u505C:"Pause",\u4ECE\u5934\u770B:"Restart",\u91CD\u70B9\u6162\u653E:"Slow highlights",\u518D\u6B21\u4FDD\u5B58:"Save again","\u5BFC\u51FA MP4":"Export MP4","RIFT\u3000 //\u3000 \u6B63\u5728\u88C5\u914D\u8D5B\u8F66":"RIFT  //  Assembling bikes",\u590D\u5236\u94FE\u63A5:"Copy link",\u6B63\u5728\u52A0\u8F7D\u7ADE\u6280\u573A:"Loading arena",\u91CD\u65B0\u52A0\u8F7D:"Retry","\u8BF7\u5F00\u542F JavaScript \u540E\u5237\u65B0\u9875\u9762\u3002":"Enable JavaScript and reload."};function p(){if(document.documentElement.lang=m,u)return;document.title=document.title.replace("\u5149\u5899\u751F\u5B58","Light Wall Survival");for(let r of document.querySelectorAll('meta[name=description],meta[property="og:description"]'))r.content="Ride across three levels, jump light walls and coordinate with your squad. Play, spectate or watch highlights.";let e=document.querySelector('meta[property="og:title"]');e&&(e.content=document.title);let i=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(;i.nextNode();){let r=i.currentNode;if(r.parentElement.tagName==="SCRIPT")continue;let o=r.data.trim();Object.hasOwn(_,o)&&(r.data=r.data.replace(o,_[o]))}for(let r of document.querySelectorAll("[title],[aria-label]"))for(let o of["title","aria-label"]){let s=r.getAttribute(o);Object.hasOwn(_,s)&&r.setAttribute(o,_[s])}}p();var d=e=>document.getElementById(e),h=d("bootStatus"),v=d("bootPercent"),g=d("bootBar");function C(e){g.value=e,v.textContent=e+"%"}var n=class extends Error{};async function L(){if(!("DecompressionStream"in window))throw new n(t("\u6D4F\u89C8\u5668\u7248\u672C\u8FC7\u65E7\uFF0C\u8BF7\u66F4\u65B0\u540E\u91CD\u8BD5","Please update your browser and retry."));let e=await fetch(a.url);if(!e.ok||!e.body)throw new n(t("\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC","Check your connection and retry."));let i=0,r=e.body.pipeThrough(new TransformStream({transform(l,c){i+=l.length,C(Math.min(96,Math.floor(i*96/a.size))),c.enqueue(l)}})).pipeThrough(new DecompressionStream("gzip")),o=await new Response(r).arrayBuffer();if(o.byteLength!==a.raw)throw new n(t("\u6E38\u620F\u8D44\u6E90\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u5237\u65B0\u9875\u9762","Incomplete game data. Reload the page."));h.textContent=t("\u6B63\u5728\u88C5\u914D\u8D5B\u8F66","Assembling bikes"),C(98);let s=new TextDecoder,b={};for(let[l,c]of Object.entries(a.table))Array.isArray(c)?b[l]=JSON.parse(s.decode(new Uint8Array(o,...c))):b[l]=Object.fromEntries(Object.entries(c).map(([T,[w,R]])=>[T,new Int16Array(o,w,R/2)]));globalThis.riftData=b;let y=document.createElement("script");if(y.src=a.script,await new Promise((l,c)=>{y.onerror=()=>c(new n(t("\u6E38\u620F\u7A0B\u5E8F\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u5237\u65B0\u9875\u9762","Game failed to load. Reload the page."))),y.onload=l,document.body.append(y)}),delete globalThis.riftData,!d("loading").hidden&&h.isConnected)throw new n(t("\u542F\u52A8\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u7684\u786C\u4EF6\u52A0\u901F\u8BBE\u7F6E","Check hardware acceleration in your browser."))}d("bootRetry").onclick=()=>location.reload();L().catch(e=>{h.textContent=e instanceof n?e.message:t("\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5","Could not load. Check your connection and retry."),v.hidden=g.hidden=!0,d("bootRetry").hidden=!1});var f=d("copyLink"),A;f.onclick=async()=>{let e=new URL("./",location.href).href;try{await navigator.clipboard.writeText(e),f.lastElementChild.textContent=t("\u5DF2\u590D\u5236","Copied"),clearTimeout(A),A=setTimeout(()=>f.lastElementChild.textContent="",1800)}catch{window.prompt(t("\u590D\u5236\u6E38\u620F\u94FE\u63A5","Copy game link"),e)}};})();
 </script><!--The MIT License
 
 Copyright © 2010-2025 three.js authors
